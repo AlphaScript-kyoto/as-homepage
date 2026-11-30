@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>政府が11月に呼びかけた「基本の対策」。会社サイトの個人情報漏えいを防ぐ8つの点検 | Alpha Script</title>
+  <meta name="description" content="2026年11月5日、国家サイバー統括室がウェブサイトやモバイルアプリを運営する事業者へ注意喚起を出しました。翌日には政府の「サイバーセキュリティ緊急対策パッケージ」も決定。相次ぐ情報漏えいの原因とされた「基本的な対策の不備」を、3領域8項目の点検に整理しました。">
+  <link rel="canonical" href="https://alphascript.jp/blog/cyber-alert-8-checks/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alpha Script">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="政府が11月に呼びかけた「基本の対策」。会社サイトの個人情報漏えいを防ぐ8つの点検 | Alpha Script">
+  <meta property="og:description" content="2026年11月5日、国家サイバー統括室がウェブサイトやモバイルアプリを運営する事業者へ注意喚起を出しました。翌日には政府の「サイバーセキュリティ緊急対策パッケージ」も決定。相次ぐ情報漏えいの原因とされた「基本的な対策の不備」を、3領域8項目の点検に整理しました。">
+  <meta property="og:url" content="https://alphascript.jp/blog/cyber-alert-8-checks/">
+  <meta property="og:image" content="https://alphascript.jp/assets/og-image.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="537">
+  <meta property="og:image:alt" content="Alpha Script - あなた専属のWeb運用エンジニア">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="政府が11月に呼びかけた「基本の対策」。会社サイトの個人情報漏えいを防ぐ8つの点検 | Alpha Script">
+  <meta name="twitter:description" content="2026年11月5日、国家サイバー統括室がウェブサイトやモバイルアプリを運営する事業者へ注意喚起を出しました。翌日には政府の「サイバーセキュリティ緊急対策パッケージ」も決定。相次ぐ情報漏えいの原因とされた「基本的な対策の不備」を、3領域8項目の点検に整理しました。">
+  <meta name="twitter:image" content="https://alphascript.jp/assets/og-image.png">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { base:'#111827', accent:'#3B82F6', card:'#1F2937' }, fontFamily:{ sans:['Noto Sans JP','sans-serif'] } } } }
+  </script>
+  <link rel="stylesheet" href="/css/polish.css">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "政府が11月に呼びかけた「基本の対策」。会社サイトの個人情報漏えいを防ぐ8つの点検",
+  "description": "2026年11月5日、国家サイバー統括室がウェブサイトやモバイルアプリを運営する事業者へ注意喚起を出しました。翌日には政府の「サイバーセキュリティ緊急対策パッケージ」も決定。相次ぐ情報漏えいの原因とされた「基本的な対策の不備」を、3領域8項目の点検に整理しました。",
+  "datePublished": "2026-11-30",
+  "author": {
+    "@type": "Organization",
+    "name": "Alpha Script"
+  },
+  "mainEntityOfPage": "https://alphascript.jp/blog/cyber-alert-8-checks/",
+  "image": "https://alphascript.jp/assets/og-image.png"
+}
+  </script>
+</head>
+<body class="bg-base text-slate-100 font-sans">
+<header class="site-header sticky top-0 z-50 border-b border-slate-800 bg-base/90 backdrop-blur">
+  <div class="site-container flex items-center justify-between py-2 lg:py-3">
+    <a href="/" class="site-header-brand"><img src="/assets/logo.png" alt="Alpha Script" class="site-header-logo"></a>
+    <button id="menu-btn" class="md:hidden rounded border border-slate-700 px-3 py-2 text-sm">MENU</button>
+    <nav id="menu" class="hidden md:block">
+      <ul class="flex items-center gap-6 text-sm font-medium">
+        <li><a href="/" class="text-slate-300 hover:text-accent">Home</a></li>
+        <li><a href="/about/" class="text-slate-300 hover:text-accent">About</a></li>
+        <li><a href="/services/" class="text-slate-300 hover:text-accent">Services</a></li>
+        <li><a href="/works/" class="text-slate-300 hover:text-accent">Works</a></li>
+        <li><a href="/blog/" class="text-accent">Blog</a></li>
+        <li><a href="/contact/" class="rounded bg-accent px-4 py-2 text-white hover:bg-blue-500">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <nav id="mobile-menu" class="hidden border-t border-slate-800 px-6 py-4 md:hidden">
+    <ul class="space-y-3 text-sm">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/works/">Works</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="site-container page-main">
+  <article class="blog-article page-section">
+    <p class="section-label mb-3">Blog</p>
+    <p class="blog-article__date mb-3">2026年11月30日</p>
+    <h1 class="section-title mb-5">政府が11月に呼びかけた「基本の対策」。会社サイトの個人情報漏えいを防ぐ8つの点検</h1>
+    <div class="blog-card__tags mb-8"><span class="blog-tag">セキュリティ</span><span class="blog-tag">Web運用</span><span class="blog-tag">個人情報</span></div>
+    <div class="blog-prose">
+<p>2026年11月5日、内閣官房の国家サイバー統括室（NCO）が、ウェブサイトやモバイルアプリを使って事業を運営し、個人情報を取り扱う事業者に向けて、注意喚起を出しました。翌6日には、政府の関係閣僚会議で「サイバーセキュリティ緊急対策パッケージ」が決定されています。</p>
+<p>この秋、国内では大規模な個人情報の漏えいが相次ぎました。政府が分析したところ、原因として多かったのは、見たこともない新しい攻撃ではありませんでした。アプリを作るときの対策不足、サイトの設定の不備、サポートが終わったソフトや、直し方が出ているのに直していない脆弱性の使い続け。つまり「基本的な対策が、十分にされていなかった」ことです。</p>
+<p>お店や会社のホームページを持っている方へ。何が起きていて、自分のサイトは何を見ればよいのかを、順に整理します。</p>
+<h2>先に結論だけ</h2>
+<ul>
+<li>漏えいの原因として政府が挙げたのは、<strong>アプリ開発時の対策不足、サイトの設定不備、サポート終了ソフトや既知の脆弱性の放置</strong>など、「基本的な対策の不備」です。新しい攻撃技術の話ではありません。</li>
+<li>攻撃者は日本のウェブサイトを大規模に調査し、入り口が見つかったサイトに入って個人情報を盗んだとみられます。注意喚起は、標的の調査や侵害に <strong>AI が使われている可能性が高い</strong>とも述べています。<strong>会社の規模は関係ありません</strong>。</li>
+<li>点検は <strong>3つの領域、8つの項目</strong>に整理されています。運用・管理、設計・開発、サプライチェーンです。</li>
+<li>個人データは<strong>「持たない」ことが、被害を小さくする</strong>一番の方法です。個人情報保護委員会も10月7日、不要な個人データの消去を呼びかけています。</li>
+<li>被害に遭ったかもしれないと思ったら、<strong>IPAの不正アクセス特別相談窓口（03-6759-5760）</strong>へ。平日に電話とメールで相談できます。困ったときの連絡先を、平時のうちに1枚にまとめておくことが大切です。</li>
+</ul>
+<h2>何が起きたのか</h2>
+<p>10月から11月にかけて、政府の各機関が立て続けに注意喚起を出しました。流れを時系列に並べます。</p>
+<table>
+<thead>
+<tr>
+<th>日付</th>
+<th>機関</th>
+<th>公表したもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026年10月7日</td>
+<td>個人情報保護委員会</td>
+<td>「大規模な漏えい等事案を踏まえた対応について（注意喚起）」。不要な個人データの消去を求める</td>
+</tr>
+<tr>
+<td>10月9日</td>
+<td>国家サイバー統括室</td>
+<td>「不正アクセスによる漏えい等の事案を踏まえた対応について」。ウェブシステム管理・サプライチェーン・データ管理の3つの分野</td>
+</tr>
+<tr>
+<td>10月9日</td>
+<td>IPA</td>
+<td>「不正アクセスによる漏えい等の事案を踏まえ、速やかに実施すべき対策等について」。公開アプリの精査、外部サービスの洗い出し、保有データの再点検</td>
+</tr>
+<tr>
+<td>10月16日</td>
+<td>IPA</td>
+<td>事業者向け「不正アクセス特別相談窓口」を開設</td>
+</tr>
+<tr>
+<td>10月23日</td>
+<td>JPCERT/CC</td>
+<td>相次ぐ不正アクセスに関する注意喚起を更新。API経由の不正操作、AIを用いた攻撃の試行など</td>
+</tr>
+<tr>
+<td>10月30日</td>
+<td>国家サイバー統括室</td>
+<td>「サイバー対応特設サイト」を開設。相談窓口や注意喚起を一元化</td>
+</tr>
+<tr>
+<td>11月5日</td>
+<td>国家サイバー統括室</td>
+<td>「個人情報の漏えい等につながる不正アクセスへの対策について」。3領域8項目の点検表</td>
+</tr>
+<tr>
+<td>11月6日</td>
+<td>関係閣僚会議</td>
+<td>「サイバーセキュリティ緊急対策パッケージ」を決定</td>
+</tr>
+</tbody>
+</table>
+<p>11月5日の注意喚起が、この記事の中心です。10月9日の文書が「まず何をすべきか」の第一報だとすれば、11月5日の文書は「具体的にどこを点検するか」の一覧表です。</p>
+<h2>原因は「新しい攻撃」ではなかった</h2>
+<p>注意喚起の書き出しは、はっきりしています。相次ぐ漏えい事案では、モバイルアプリ開発時のセキュリティ対策不足、ウェブサイト等の設定不備、サポートが終了しているソフトウェアや既知の脆弱性が未対策のソフトウェアの継続使用など、自組織または委託先における基本的な対策が十分でなかったことが原因とみられる事例が、複数確認された、としています。</p>
+<p>たとえるなら、お店の<strong>裏口の鍵</strong>です。表の入り口（ホームページの見た目や、お問い合わせフォーム）はきちんとしていても、裏口の鍵が古いままだったり、使っていない勝手口が開けっ放しだったりする。泥棒は、正面から入ろうとするだけではありません。裏口や勝手口を一軒ずつ確かめて、開いている家に入ります。</p>
+<p>注意喚起が指摘する新しい点は、<strong>その「確かめる作業」にAIが使われている可能性が高い</strong>ことです。ひとつひとつの弱点は「低いリスク」と診断される程度でも、複数を組み合わせると侵入口になる。AIによって調査と攻撃が速く、大規模になったことで、会社の規模を問わず、幅広い事業者が攻撃の対象になっている、としています。</p>
+<p>つまり、やるべきことは「最新の攻撃への対抗」ではなく、<strong>裏口の鍵をかけ直し、開けっ放しの勝手口を閉める</strong>ことです。地味な話ですが、政府がわざわざ注意喚起と緊急対策パッケージを出したのは、そこができていない会社が少なくないからです。</p>
+<h2>3領域8項目を、会社サイトの言葉に直す</h2>
+<p>11月5日の注意喚起は、対策を「運用・管理」「設計・開発」「サプライチェーン」の3領域、計8項目に分けています。それぞれを、中小企業の会社サイトやお店のサイトに当てはめて読み替えます。</p>
+<h3>運用・管理 — 動いているサイトを守る</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>注意喚起の内容</th>
+<th>会社サイトで確かめること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>デジタル資産の把握と脆弱性の解消</td>
+<td>使っているソフトの構成（製品名・版・利用箇所）を把握し、新しい脆弱性情報と照らして、修正プログラムを適用する。インターネットから届くサーバーやネットワーク機器を優先する</td>
+<td>サーバー、WordPress、プラグイン、テーマの版を一覧にできるか。更新が止まっているものはないか</td>
+</tr>
+<tr>
+<td>アタックサーフェスの棚卸しと最小化</td>
+<td>外から見えるもの（管理画面、開発・検証環境、クラウドストレージの共有設定など）を洗い出し、不要な公開を止める</td>
+<td>管理画面やテスト用のページが、誰でも開ける状態になっていないか。使っていない機能は止まっているか</td>
+</tr>
+<tr>
+<td>AI活用等による継続的な脆弱性診断と不審な挙動の監視</td>
+<td>診断は公開時の一度きりで終わらせない。ログを見て、不審な認証や大量のデータ取得を監視する。AIの診断結果は、人が根拠を確認して最終判断する</td>
+<td>診断や点検を「いつ・誰が」やるか決まっているか。ログを残し、見ているか</td>
+</tr>
+</tbody>
+</table>
+<p>「アタックサーフェス」とは、攻撃者が入ってこられる「外から見える面」のことです。お店でいえば、表の入り口だけでなく、裏口、勝手口、荷物の搬入口、従業員用の通用口まで、全部合わせたものです。使っていない通用口は、閉めておく。管理画面や開発中のテスト環境が、インターネットから誰でも開ける状態になっていないか。ここが、今回の注意喚起で最も具体的に指摘された点です。</p>
+<p>サーバー側の更新の話は、10月26日の記事「<a href="/blog/php2shell/">PHPの「重大な穴」とは何か。ホームページ担当者が今確認すること</a>」でも整理しました。PHP 8.2のサポートは2026年12月31日で終わります。今回の点検とあわせて、使っているPHPの系統が古いままになっていないかも確認してください。</p>
+<h3>設計・開発 — 作るときから安全にする</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>注意喚起の内容</th>
+<th>会社サイトで確かめること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>セキュリティ・バイ・デザインの適用</td>
+<td>完成してから守りを足すのではなく、企画・設計の段階から、認証・暗号化・ログ・アクセス制御などを組み込む</td>
+<td>リニューアルや機能追加のときに、セキュリティを「あとで」ではなく設計に入れているか</td>
+</tr>
+<tr>
+<td>APIのセキュリティ対策強化</td>
+<td>アプリが裏側のサーバーとやり取りする通り道（API）の認証・認可を確認する。アプリを解析してAPIを調べ、サーバーから情報を盗む「A2B攻撃」が国内でも確認されている</td>
+<td>アプリや外部連携がある場合、鍵や認証情報がアプリの中に埋め込まれていないか。権限は最小限か</td>
+</tr>
+<tr>
+<td>公開前の脆弱性診断</td>
+<td>公開前に脆弱性診断やペネトレーションテストを行い、見つかった問題を直してから公開する。重要な変更のときや運用開始後も、継続して診断する</td>
+<td>新しい機能やフォームを公開する前に、診断や点検をしているか。公開したきりになっていないか</td>
+</tr>
+</tbody>
+</table>
+<p>「セキュリティ・バイ・デザイン」は、完成した家にあとから鍵を足すのではなく、設計図の段階から鍵の位置を決めておく、という考え方です。リニューアルや予約システムの追加など、サイトを変えるときに「ついでに」考えるのではなく、最初から仕様に入れておくことが、後からの修正より安く済みます。</p>
+<p>APIの話は、アプリがある会社に関係します。お店のアプリが、裏側のサーバーと「どのお客さんの情報を出してよいか」をやり取りする通り道がAPIです。ここに鍵のかけ忘れがあると、アプリを解析されただけで、裏側の情報が取り出されることがあります。注意喚起は、認証情報をアプリの中に埋め込まないこと、権限は必要最小限にすること、短時間に大量の要求が来たら制限すること、を対策例として挙げています。</p>
+<p>公開前の診断で挙げられている脆弱性の名前（SQLインジェクション、OSコマンドインジェクション、リモートコード実行など）は、診断のときに「こういう種類の問題がないか」を確かめるための一覧です。攻撃のやり方そのものは書きません。診断を頼むときに、相手が何を調べるのかを知っておくためのものです。</p>
+<h3>サプライチェーン — 委託先も含めて守る</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>注意喚起の内容</th>
+<th>会社サイトで確かめること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>委託先のセキュリティ統制と接続経路の厳格化</td>
+<td>制作会社や保守会社の接続に、多要素認証や接続元の制限、作業時のみの接続を適用する。管理者権限を棚卸しし、契約書にセキュリティ要件を明記する</td>
+<td>委託先が「誰が・いつ・どうつないで」作業しているか、聞けば答えが返ってくるか</td>
+</tr>
+<tr>
+<td>OSSや外部ライブラリの適切な管理</td>
+<td>使っている部品（OSSや外部ライブラリ）の版とサポート状況を把握し、重大な脆弱性が出たときの初動手順を決めておく。部品表（SBOM）の提出を契約に盛り込む</td>
+<td>WordPressのプラグインやテーマも「部品」です。使っている部品の一覧と、更新の担当が決まっているか</td>
+</tr>
+</tbody>
+</table>
+<p>ここが、中小企業にとって一番見落としやすいところです。自社の対策に問題がなくても、<strong>委託先の環境が侵害され、そこから自社のシステムへ入られる</strong>事案が確認されています。被害を受けるのは、発注元の会社です。</p>
+<p>お店のたとえでいえば、仕入れ先や清掃業者が、裏口の合鍵を持ったままになっている状態です。合鍵を誰が持っているか、作業が終わったあと鍵は返ってきたか。制作会社や保守会社に、サイトの管理者アカウントを渡しっぱなしにしていないか。作業が終わった委託先のアカウントや、常時ついたままの管理者権限を、定期的に棚卸しするよう、注意喚起は求めています。</p>
+<p>なお、注意喚起は、委託先に対策を求めるときは、費用負担や実施方法を十分に協議し、一方的な負担の押し付けにならないよう留意することも明記しています。「うちのサイトは大丈夫か」と聞くことと、「全部そちらでやってください」と丸投げすることは、別の話です。</p>
+<h2>個人データは「持たない」が、被害を小さくする</h2>
+<p>8項目とは別に、政府のパッケージと個人情報保護委員会がそろって強調しているのが、<strong>個人データを必要以上に持たない</strong>ことです。</p>
+<p>個人情報保護委員会は10月7日の注意喚起で、利用目的を終えた個人データは遅滞なく消去するよう努めることを、改めて求めました。お問い合わせフォームで集めた名前や住所、本人確認のために預かった身分証の画像など、「そのときは必要だったが、もう使わない」データが、サーバーやパソコンの中に残ったままになっていないか。持っているデータが少なければ、万が一漏れたときの被害も小さくなります。</p>
+<p>政府のパッケージでは、個人情報の安全管理措置に関するガイドラインの改正を加速し、2027年1月中の施行を目指すとしています。来年に向けて、ルールが変わることも見込んでおく必要があります。</p>
+<p>お店のたとえでいえば、お客さんから預かったものを、倉庫にため込まないことです。預かったものは、使い終わったら返す。倉庫に置いてあるものが少なければ、倉庫荒らしに遭っても、失うものは少なくなります。</p>
+<h2>自社のサイトで、まず確認すること</h2>
+<p>8項目を全部いちどにやるのは大変です。まず、次の6つだけ確かめてください。</p>
+<ol>
+<li><strong>管理画面は、誰でも開ける状態になっていないか。</strong> WordPressの管理画面など、サイトの「裏口」にあたる画面が、インターネットから誰でも開けて、IDとパスワードだけで入れる状態になっていないか。多要素認証や、アクセス元の制限があるかを確認します。</li>
+<li><strong>使っていないものが、公開されたままになっていないか。</strong> 使っていないプラグインやテーマ、テスト用のページ、開発中の環境、クラウドストレージの共有設定。不要なものは止めるか、消します。</li>
+<li><strong>更新が止まっているものはないか。</strong> サーバー、WordPress、プラグイン、テーマ、PHP。版の一覧が作れるかどうかが、まず第一歩です。PHP 8.2は2026年12月31日でサポートが終わります。</li>
+<li><strong>委託先に、聞けば答えが返ってくるか。</strong> 制作会社や保守会社に「誰が・いつ・どうつないで作業しているか」「管理者アカウントは誰が持っているか」を聞いて、答えが返ってくるか。返ってこないなら、そこから整理します。</li>
+<li><strong>集めた個人データを、残しっぱなしにしていないか。</strong> お問い合わせの記録や、本人確認の画像など、目的を終えたものを消す。何を・どこに・いつまで持つか、を決めます。</li>
+<li><strong>被害時の連絡先を、1枚にまとめてあるか。</strong> 下の相談窓口と、契約中のサーバー会社、制作・保守の担当者の連絡先を、1枚の紙かファイルにまとめて、社内で共有しておきます。</li>
+</ol>
+<h2>もし被害に遭ったかもと思ったら</h2>
+<p>「おかしい」と思ったときは、早めに相談することが大切です。IPAは10月16日、事業者向けに「不正アクセス特別相談窓口」を開設しました。</p>
+<ul>
+<li><strong>IPA 不正アクセス特別相談窓口</strong> — 電話 <strong>03-6759-5760</strong>（平日9時30分〜12時00分／13時00分〜17時30分）、メール <strong>incident-support@ipa.go.jp</strong>。対象は、不正アクセスの被害を受けている、またはその可能性がある全国の企業・組織です。初動対応の助言や、対応できる専門業者の紹介をしてくれます。</li>
+<li><strong>警察の法人被害専用窓口</strong> — 政府のパッケージで、警察における法人被害の専用窓口による相談・通報の受付が始まりました。犯罪被害の通報は、警察のサイバー事案相談窓口へ。</li>
+<li><strong>個人の相談は、消費生活センター「188」</strong> — 個人情報が流出したかもしれない、と不安な個人の方向けの入口です。</li>
+</ul>
+<p>また、見守り・駆けつけ・保険をひとまとめにした民間のサービス「サイバーセキュリティお助け隊サービス」もあり、利用料はデジタル化・AI導入補助金の支援対象になっています。小さな会社が「自分たちだけでは見切れない」ときの選択肢です。</p>
+<p>被害に気づいたときの基本は、10月26日の記事でも書いたとおりです。<strong>消したり触ったりする前に、まず保存する。</strong> ログや画面の記録を残してから、サーバー会社や相談窓口へ共有してください。あとから調べるための材料が、消えてしまわないようにするためです。</p>
+<h2>今回をきっかけに決めておきたいこと</h2>
+<p>緊急の確認が終わったあとに、残しておきたい判断が3つあります。</p>
+<ol>
+<li><strong>サイトの「外から見えるもの」の一覧を、誰が持つか決める。</strong> 管理画面、テスト環境、クラウドの共有設定、委託先のアカウント。誰が一覧を持ち、いつ見直すか。担当が決まっていない一覧は、すぐに古くなります。</li>
+<li><strong>個人データを「集めたら残す」から「目的を終えたら消す」へ切り替える。</strong> 何を・どこに・いつまで持つかを決め、消すタイミングを運用に入れます。ガイドラインの改正も、2027年1月の施行を目指して進んでいます。</li>
+<li><strong>被害時の連絡先を1枚にまとめ、社内と委託先で共有する。</strong> IPAの窓口、警察、サーバー会社、制作・保守の担当者。困ったときに探すのではなく、平時に決めておきます。</li>
+</ol>
+<p>Alpha Scriptでは、ホームページの中身の更新だけでなく、こうした「サイトを守る側の確認」も、運用の一部として一緒に見ています。お知らせの文面が読みにくいときや、自分のサイトのどこを見ればよいか迷うときは、契約中のサーバー名や、使っている仕組みが分かれば、公式情報と照らして整理できます。</p>
+<h2>参考にした一次情報</h2>
+<ul>
+<li><a href="https://www.cyber.go.jp/pdf/press/261105_taiou.pdf">内閣官房国家サイバー統括室「個人情報の漏えい等につながる不正アクセスへの対策について～ウェブサイトやモバイルアプリに関する基本的な対策の徹底～」（2026年11月5日）</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001102127.pdf">内閣官房「サイバーセキュリティ緊急対策パッケージ」（2026年11月6日、サイバーセキュリティに関する関係閣僚会議決定）</a></li>
+<li><a href="https://www.cyber.go.jp/pdf/press/taiou.pdf">内閣官房国家サイバー統括室「不正アクセスによる漏えい等の事案を踏まえた対応について」（2026年10月9日）</a></li>
+<li><a href="https://www.ppc.go.jp/files/pdf/261007_houdou.pdf">個人情報保護委員会「大規模な漏えい等事案を踏まえた対応について（注意喚起）」（2026年10月7日）</a></li>
+<li><a href="https://www.ipa.go.jp/security/support/incident-support.html">IPA「不正アクセス対策特設サイト」（2026年10月16日公開、2026年11月26日更新）</a></li>
+<li><a href="https://www.ipa.go.jp/security/security-alert/2026/alert20261009.html">IPA「不正アクセスによる漏えい等の事案を踏まえ、速やかに実施すべき対策等について」（2026年10月9日）</a></li>
+</ul>
+    </div>
+    <div class="mt-12 border-t border-slate-800 pt-8">
+      <a href="/blog/" class="btn-cta btn-cta-secondary btn-cta-sm">← 記事一覧へ</a>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <p class="site-footer__brand">Alpha Script</p>
+    <div class="site-footer__links">
+      <a class="site-footer__x" href="https://x.com/kuromaru_web" target="_blank" rel="noopener noreferrer" aria-label="Alpha ScriptのX（旧Twitter）アカウント @kuromaru_web">
+        <svg class="site-footer__x-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.848L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+        </svg>
+        <span>@kuromaru_web</span>
+      </a>
+      <a class="site-footer__github" href="https://github.com/AlphaScript-kyoto" target="_blank" rel="noopener noreferrer" aria-label="Alpha ScriptのGitHub組織 AlphaScript-kyoto">
+        <svg class="site-footer__github-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.76-1.605-2.665-.305-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.48 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span>AlphaScript-kyoto</span>
+      </a>
+    </div>
+    <p class="site-footer__copy">&copy; Alpha Script</p>
+  </div>
+</footer>
+<script>
+  const b = document.getElementById('menu-btn');
+  const m = document.getElementById('mobile-menu');
+  if (b && m) b.addEventListener('click', () => m.classList.toggle('hidden'));
+</script>
+</body>
+</html>
