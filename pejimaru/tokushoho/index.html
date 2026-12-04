@@ -52,6 +52,8 @@
     .site-footer__legal { width: 100%; margin: 0; font-size: 0.82rem; }
     .site-footer__legal a { color: #7A675C; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .site-footer__legal a:hover { color: #E8502F; }
+    /* フッターの左右余白（共通CSSの padding 上書きで消える分を戻す） */
+    .site-footer__inner { padding-left: var(--as-site-gutter); padding-right: var(--as-site-gutter); }
   </style>
 </head>
 <body class="bg-base text-cocoa font-sans">
@@ -100,7 +102,7 @@
           </tr>
           <tr>
             <th>商品代金以外の必要料金</th>
-            <td>上記の初期費用・代行料のほか、追加作業をご依頼の場合に料金が発生します。ドメインの移管先事業者等に支払う実費が発生する場合は、お客様のご負担となります。</td>
+            <td>上記の初期費用・代行料のほか、追加作業をご依頼の場合に料金が発生します。当方で取得を代行したドメインについては、契約期間中の更新の際に、更新料の実費をご請求します。ドメインの移管先事業者等に支払う実費が発生する場合は、お客様のご負担となります。</td>
           </tr>
           <tr>
             <th>お支払い方法</th>
