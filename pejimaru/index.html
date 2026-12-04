@@ -30,35 +30,97 @@
   </script>
   <link rel="stylesheet" href="/css/polish.css">
   <style>
-    /* ── ぺじまる POPテーマ（このページ専用の上書き） ── */
+    /* ── ぺじまる 手描きの世界テーマ（このページ専用の上書き） ── */
     :root {
       --as-accent: #FF7A59;
       --as-accent-hover: #F96138;
       --as-accent-glow: rgba(255, 122, 89, 0.35);
       --as-card: #FFFFFF;
     }
-    body {
-      background-color: #FFF9F1;
-      background-image:
-        radial-gradient(640px 320px at 88% -40px, rgba(255, 170, 140, 0.28), rgba(255, 170, 140, 0) 60%),
-        radial-gradient(560px 300px at 4% 140px, rgba(255, 205, 180, 0.22), rgba(255, 205, 180, 0) 60%);
-      background-repeat: no-repeat;
-    }
+    html, body { overflow-x: clip; }
+    body { background-color: #FFF9F1; }
     h1, h2, h3 {
       font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
       color: #3E3230;
     }
     .hero-title { letter-spacing: 0; }
     .section-title { letter-spacing: 0; }
+
+    /* 画面幅いっぱいに広げる帯 */
+    .bleed {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+    }
+    .wave { display: block; width: 100%; height: 54px; margin-bottom: -1px; }
+    @media (min-width: 1024px) { .wave { height: 88px; } }
+    .wave-flip { transform: scaleY(-1); }
+
+    /* 見出しの傾け */
+    .tilt-l { transform: rotate(-1.4deg); transform-origin: left center; }
+    .tilt-r { transform: rotate(1.1deg); transform-origin: right center; }
+
+    /* 手描き風の波線アンダーライン */
+    .squiggle {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='7' viewBox='0 0 40 7'%3E%3Cpath d='M1 4 Q 6 1, 11 4 T 21 4 T 31 4 T 41 4' fill='none' stroke='%23FF7A59' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: 0 100%;
+      background-size: 40px 7px;
+      padding-bottom: 10px;
+    }
+
+    /* 吹き出し */
+    .bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 2.5px solid #3E3230;
+      border-radius: 22px;
+      padding: 0.95rem 1.15rem;
+      color: #5C4A42;
+      box-shadow: 3px 4px 0 rgba(62, 50, 48, 0.10);
+    }
+    .bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 36px;
+      width: 18px;
+      height: 18px;
+      background: #FFFFFF;
+      border-right: 2.5px solid #3E3230;
+      border-bottom: 2.5px solid #3E3230;
+      border-bottom-right-radius: 5px;
+      transform: rotate(45deg) skew(10deg, 10deg);
+    }
+    .bubble-r::after { left: auto; right: 36px; }
+    .bubble-hero {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      color: #E8502F;
+      font-size: 1.35rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+    }
+    .bubble-hero::after { left: auto; right: 44px; }
+    .r-1 { transform: rotate(-1.6deg); }
+    .r-2 { transform: rotate(1.3deg); }
+    .r-3 { transform: rotate(-0.7deg); }
+    .r-4 { transform: rotate(2deg); }
+    .r-5 { transform: rotate(-2.1deg); }
+    .r-6 { transform: rotate(0.8deg); }
+
+    /* ヘッダー（既存テーマ踏襲） */
     .site-header-brand {
       background: #1F2937;
       border-radius: 999px;
       padding: 0.45rem 1rem;
     }
     .site-header-logo { filter: none; height: 2.1rem; }
+
+    /* ボタンは単色で */
     .btn-cta { border-radius: 999px; }
     .btn-cta-primary {
-      background: linear-gradient(135deg, #FF8A66, #FF6B4A);
+      background: #FF7A59;
       box-shadow: 0 8px 20px rgba(255, 122, 89, 0.30);
     }
     .btn-cta-primary:hover {
@@ -75,31 +137,101 @@
       color: #E8502F;
       box-shadow: 0 8px 20px rgba(255, 122, 89, 0.18);
     }
-    .card-polish:hover { box-shadow: 0 16px 36px rgba(255, 122, 89, 0.16); }
     .pj-check { color: #FF7A59; font-weight: 900; margin-right: 0.4rem; }
+
+    /* 料金メニューボード */
+    .board {
+      position: relative;
+      background: #FFFDF7;
+      border: 3.5px solid #3E3230;
+      border-radius: 20px;
+      box-shadow: 0 24px 44px rgba(255, 122, 89, 0.13);
+      padding: 2.2rem 1.6rem 2rem;
+    }
+    @media (min-width: 1024px) { .board { padding: 2.8rem 3rem 2.4rem; } }
+    .board::before, .board::after {
+      content: "";
+      position: absolute;
+      top: 14px;
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: #FF7A59;
+      border: 2.5px solid #3E3230;
+    }
+    .board::before { left: 18px; }
+    .board::after { right: 18px; }
+    .menu-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+      padding: 0.65rem 0;
+    }
+    .menu-row .dots {
+      flex: 1 1 auto;
+      border-bottom: 3px dotted #FFC9B8;
+      transform: translateY(-4px);
+      min-width: 1.5rem;
+    }
+    .menu-price { font-weight: 800; color: #3E3230; white-space: nowrap; }
+    .board-tag {
+      display: inline-block;
+      background: #FF7A59;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.8rem;
+      transform: rotate(3deg);
+      border: 2px solid #3E3230;
+    }
+
+    /* 流れのステップ */
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2.5px solid #3E3230;
+      color: #E8502F;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      flex: none;
+      box-shadow: 2px 3px 0 rgba(62, 50, 48, 0.12);
+    }
+    .step-goal .step-num { background: #FF7A59; color: #FFFFFF; }
+
+    /* CTA帯 */
     .contact-cta {
-      border-radius: 2rem;
-      border: 1px solid #FFD9CC;
-      background: linear-gradient(165deg, #FFF6EC 0%, #FFE7D8 55%, #FFDAC6 100%);
-      box-shadow: 0 20px 44px rgba(255, 122, 89, 0.14);
+      border: none;
+      border-radius: 0;
+      background: #FF7A59;
+      box-shadow: none;
     }
     .contact-badge {
-      border-color: rgba(255, 122, 89, 0.55);
-      background: #FFFFFF;
-      color: #E8502F;
+      border-color: rgba(255, 249, 241, 0.8);
+      background: transparent;
+      color: #FFF9F1;
     }
-    .contact-cta__title { color: #3E3230; letter-spacing: 0; }
-    .contact-cta__lead { color: #6B584F; }
+    .contact-cta__title { color: #FFF9F1; letter-spacing: 0; }
+    .contact-cta__lead { color: #FFF3E7; }
     .btn-contact-glow {
       border-radius: 999px;
-      background: linear-gradient(135deg, #FF8A66, #FF6B4A);
-      box-shadow: 0 12px 28px rgba(255, 122, 89, 0.38);
+      background: #FFF9F1;
+      color: #E8502F;
+      box-shadow: 0 12px 28px rgba(62, 50, 48, 0.22);
     }
     .btn-contact-glow:hover {
-      background: #F96138;
-      box-shadow: 0 16px 34px rgba(255, 122, 89, 0.45);
+      background: #FFFFFF;
+      box-shadow: 0 16px 34px rgba(62, 50, 48, 0.28);
     }
-    .contact-cta__note { color: #B08D7D; }
+    .contact-cta__note { color: #FFE0D1; }
+
+    /* フッター（既存テーマ踏襲） */
     .site-footer {
       background: #FFF1E4;
       border-top: 1px solid #FFE0D1;
@@ -160,161 +292,213 @@
 </header>
 
 <main class="page-main site-container">
-  <section class="page-section text-center" aria-labelledby="pejimaru-heading">
-    <p class="hero-eyebrow mb-6 text-sm uppercase text-coraldeep" data-reveal>ホームページ制作・運用サブスクリプション</p>
-    <img src="/assets/pejimaru-logo.png" alt="ぺじまる" class="mx-auto mb-8 w-full max-w-md" width="1000" height="521" data-reveal>
-    <h1 id="pejimaru-heading" class="hero-title mb-5 text-ink" data-reveal>
-      <span class="hero-title-line">ホームページ、</span>
-      <span class="hero-title-line">まるごとおまかせ。</span>
-    </h1>
-    <p class="mx-auto mb-8 max-w-2xl text-base text-[#6B584F] lg:text-lg" data-reveal>作るのも、直すのも、全部こちらでやります。<br>初めてのホームページも、ほったらかしになったページも。「ぺじまる」は、ページ作りから日々の更新まで丸投げできる、小さなお店・事業者のための月額制ホームページサービスです。</p>
-    <div class="hero-cta-row justify-center" data-reveal>
-      <a href="/contact/" class="btn-cta btn-cta-primary">無料で相談する</a>
-      <a href="#price" class="btn-cta btn-cta-secondary">料金を見る</a>
+  <section class="page-section" aria-labelledby="pejimaru-heading">
+    <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-4">
+      <div>
+        <p class="hero-eyebrow mb-6 text-sm uppercase text-coraldeep" data-reveal>ホームページ制作・運用サブスクリプション</p>
+        <img src="/assets/pejimaru-logo.png" alt="ぺじまる" class="mb-8 w-full max-w-md" width="1000" height="521" data-reveal>
+        <h1 id="pejimaru-heading" class="hero-title mb-5 text-ink" data-reveal>
+          <span class="hero-title-line">ホームページ、</span>
+          <span class="hero-title-line">まるごとおまかせ。</span>
+        </h1>
+        <p class="mb-8 max-w-xl text-base leading-loose text-[#6B584F] lg:text-lg" data-reveal>作るのも、直すのも、全部こちらでやります。<br>初めてのホームページも、ほったらかしになったページも。「ぺじまる」は、ページ作りから日々の更新まで丸投げできる、小さなお店・事業者のための月額制ホームページサービスです。</p>
+        <div class="hero-cta-row" data-reveal>
+          <a href="/contact/" class="btn-cta btn-cta-primary">無料で相談する</a>
+          <a href="#price" class="btn-cta btn-cta-secondary">料金を見る</a>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-lg" data-reveal>
+        <div class="bubble bubble-hero absolute -top-3 right-2 z-10 rotate-[-4deg] lg:right-8">まかせて！</div>
+        <img src="/assets/pejimaru/hero.png" alt="店主からノートパソコンを受け取るマスコット「まる」" class="w-full" width="1600" height="1600">
+      </div>
     </div>
   </section>
 
-  <section id="worries" class="page-section" aria-labelledby="worries-heading">
-    <p class="section-label mb-3" data-reveal>Worries</p>
-    <h2 id="worries-heading" class="section-title mb-10" data-reveal>こんなお悩み、ありませんか？</h2>
-    <div class="rounded-[1.75rem] border border-line bg-sand p-7 lg:p-9" data-reveal>
-      <ul class="grid gap-x-8 gap-y-4 text-cocoa md:grid-cols-2">
-        <li class="flex items-start gap-3"><span class="mt-1 inline-block h-5 w-5 shrink-0 rounded-md border-2 border-accent bg-white" aria-hidden="true"></span><span>ホームページを作りたいけど、時間がない</span></li>
-        <li class="flex items-start gap-3"><span class="mt-1 inline-block h-5 w-5 shrink-0 rounded-md border-2 border-accent bg-white" aria-hidden="true"></span><span>業者に頼むと何十万円もかかりそうで怖い</span></li>
-        <li class="flex items-start gap-3"><span class="mt-1 inline-block h-5 w-5 shrink-0 rounded-md border-2 border-accent bg-white" aria-hidden="true"></span><span>自分で作るツールは難しくて挫折した</span></li>
-        <li class="flex items-start gap-3"><span class="mt-1 inline-block h-5 w-5 shrink-0 rounded-md border-2 border-accent bg-white" aria-hidden="true"></span><span>作ったあとの更新が面倒で、ほったらかしになっている</span></li>
-        <li class="flex items-start gap-3"><span class="mt-1 inline-block h-5 w-5 shrink-0 rounded-md border-2 border-accent bg-white" aria-hidden="true"></span><span>料金が不透明で、見積もりを取るのも気が重い</span></li>
-        <li class="flex items-start gap-3"><span class="mt-1 inline-block h-5 w-5 shrink-0 rounded-md border-2 border-accent bg-white" aria-hidden="true"></span><span>解約したらドメインやサイトがどうなるか不安</span></li>
-        <li class="flex items-start gap-3"><span class="mt-1 inline-block h-5 w-5 shrink-0 rounded-md border-2 border-accent bg-white" aria-hidden="true"></span><span>そもそもホームページを持っていない</span></li>
-        <li class="flex items-start gap-3"><span class="mt-1 inline-block h-5 w-5 shrink-0 rounded-md border-2 border-accent bg-white" aria-hidden="true"></span><span>「ホームページはありますか？」と聞かれて困る</span></li>
-        <li class="flex items-start gap-3"><span class="mt-1 inline-block h-5 w-5 shrink-0 rounded-md border-2 border-accent bg-white" aria-hidden="true"></span><span>検索しても自分のお店が出てこない</span></li>
-      </ul>
+  <div class="bleed" style="background:#FFF9F1" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,58 C180,104 380,20 640,42 C900,64 1080,16 1440,54 L1440,120 L0,120 Z" fill="#FFF3E7"/></svg></div>
+  <section id="worries" class="page-section bleed bg-sand" aria-labelledby="worries-heading">
+    <div class="site-container">
+      <p class="section-label mb-3" data-reveal>Worries</p>
+      <h2 id="worries-heading" class="section-title tilt-l mb-4" data-reveal>こんなお悩み、ありませんか？</h2>
+      <div class="relative">
+        <img src="/assets/pejimaru/worries.png" alt="頭を抱える店主と、浮かぶ悩みの吹き出し" class="relative z-10 ml-auto w-64 md:w-80 lg:absolute lg:right-0 lg:top-[-7.5rem] lg:w-96" width="1600" height="1600" data-reveal>
+        <ul class="relative z-20 mt-6 flex flex-wrap items-start gap-x-6 gap-y-8 pb-4 lg:mt-16 lg:max-w-3xl">
+          <li class="w-full sm:w-[46%]" data-reveal><div class="bubble r-1">ホームページを作りたいけど、時間がない</div></li>
+          <li class="w-full sm:w-[46%] sm:mt-6" data-reveal><div class="bubble bubble-r r-2">業者に頼むと何十万円もかかりそうで怖い</div></li>
+          <li class="w-full sm:w-[42%]" data-reveal><div class="bubble r-3">自分で作るツールは難しくて挫折した</div></li>
+          <li class="w-full sm:w-[50%] sm:mt-4" data-reveal><div class="bubble bubble-r r-4">作ったあとの更新が面倒で、ほったらかしになっている</div></li>
+          <li class="w-full sm:w-[48%]" data-reveal><div class="bubble r-5">料金が不透明で、見積もりを取るのも気が重い</div></li>
+          <li class="w-full sm:w-[44%] sm:mt-5" data-reveal><div class="bubble bubble-r r-6">解約したらドメインやサイトがどうなるか不安</div></li>
+          <li class="w-full sm:w-[40%]" data-reveal><div class="bubble r-2">そもそもホームページを持っていない</div></li>
+          <li class="w-full sm:w-[52%] sm:mt-3" data-reveal><div class="bubble bubble-r r-1">「ホームページはありますか？」と聞かれて困る</div></li>
+          <li class="w-full sm:w-[46%]" data-reveal><div class="bubble r-4">検索しても自分のお店が出てこない</div></li>
+        </ul>
+      </div>
     </div>
   </section>
+  <div class="bleed" style="background:#FFF3E7" aria-hidden="true"><svg class="wave wave-flip" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,58 C180,104 380,20 640,42 C900,64 1080,16 1440,54 L1440,120 L0,120 Z" fill="#FFF3E7"/></svg></div>
 
   <section id="solution" class="page-section" aria-labelledby="solution-heading">
     <p class="section-label mb-3" data-reveal>Solution</p>
-    <h2 id="solution-heading" class="section-title mb-10" data-reveal>ぺじまるなら、こう解決できます</h2>
-    <div class="rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)] lg:p-9" data-reveal>
-      <ul class="grid gap-x-8 gap-y-4 text-cocoa md:grid-cols-2">
-        <li><span class="pj-check" aria-hidden="true">✓</span>制作も更新も丸投げ。お客様の手間は、素材を用意するだけ</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>月額5,500円〜の定額制。初期費用も15,000円（税抜）で、大きな負担なく始められます</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>名刺代わりの小さなページからでも始められます。必要最小限で公開して、あとからページを育てていけます</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>文言・写真の差し替えは無制限。いつでも最新の情報に保てます</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>料金は全部表に出ています。追加ページは1ページ11,000円（税込）、月2回を超える大きな作業は1種類11,000円（税込）です</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>ドメインはお客様の名義。解約したからといって取り上げられることはありません（契約終了後の更新手続きは、お客様ご自身での対応となります）</li>
+    <h2 id="solution-heading" class="section-title tilt-r mb-10 text-right" data-reveal>ぺじまるなら、こう解決できます</h2>
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <img src="/assets/pejimaru/solution.png" alt="接客に専念する店主と、隅の小さな机でサイトを更新する「まる」" class="w-full rotate-[-1deg]" width="1920" height="1280" data-reveal>
+      <ul class="space-y-6 text-cocoa" data-reveal>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">制作も更新も丸投げ。お客様の手間は、素材を用意するだけ</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">月額5,500円〜の定額制。初期費用も15,000円（税抜）で、大きな負担なく始められます</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">名刺代わりの小さなページからでも始められます。必要最小限で公開して、あとからページを育てていけます</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">文言・写真の差し替えは無制限。いつでも最新の情報に保てます</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">料金は全部表に出ています。追加ページは1ページ11,000円（税込）、月2回を超える大きな作業は1種類11,000円（税込）です</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">ドメインはお客様の名義。解約したからといって取り上げられることはありません（契約終了後の更新手続きは、お客様ご自身での対応となります）</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="features" class="page-section" aria-labelledby="features-heading">
-    <p class="section-label mb-3" data-reveal>Reasons</p>
-    <h2 id="features-heading" class="section-title mb-10" data-reveal>なぜ、ぺじまるが選ばれるのか</h2>
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="100">
-      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">🎨</div>
-        <h3 class="mb-2 text-lg font-bold">完全丸投げ</h3>
-        <p class="text-sm text-[#6B584F]">制作も、公開後の更新も、全部こちら。お客様は写真と原稿などの素材を用意するだけです。それでいて月額は、自分で作るツールとほぼ変わりません。</p>
-      </article>
-      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">♾️</div>
-        <h3 class="mb-2 text-lg font-bold">差し替えは無制限</h3>
-        <p class="text-sm text-[#6B584F]">文言・写真の差し替えは、何度でもOK。「来週から料金を変えたい」「写真を新しいものに」も気軽に頼めて、公開したあともほったらかしになりません。</p>
-      </article>
-      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">📄</div>
-        <h3 class="mb-2 text-lg font-bold">10ページまで込み</h3>
-        <p class="text-sm text-[#6B584F]">トップ、サービス・メニュー、料金、店舗案内、お問い合わせ、ブログ。小さなお店に必要なページはだいたい全部入り、この価格帯では手厚い条件です。最初は必要最小限で公開し、あとから育てていくこともできます。</p>
-      </article>
-      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">💴</div>
-        <h3 class="mb-2 text-lg font-bold">料金は明快</h3>
-        <p class="text-sm text-[#6B584F]">プランは1本だけ。追加料金も、ページ追加・大きな作業は11,000円（税込）、多言語は1言語3,300円（税込）と、全部決まっています。「結局いくらかかるの？」がありません。</p>
-      </article>
-      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">🔑</div>
-        <h3 class="mb-2 text-lg font-bold">ドメインは、あなたの名義</h3>
-        <p class="text-sm text-[#6B584F]">ドメインはお客様の資産です。名義はお客様のまま、管理だけを代行します。解約しても「取り戻せない」は、ぺじまるにはありません。ただし契約終了後は、更新の手続きはお客様ご自身でお願いすることになります。</p>
-      </article>
+  <div class="bleed" style="background:#FFF9F1" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,58 C180,104 380,20 640,42 C900,64 1080,16 1440,54 L1440,120 L0,120 Z" fill="#FFF3E7"/></svg></div>
+  <section id="features" class="page-section bleed bg-sand" aria-labelledby="features-heading">
+    <div class="site-container">
+      <p class="section-label mb-3" data-reveal>Reasons</p>
+      <h2 id="features-heading" class="section-title tilt-l mb-14" data-reveal>なぜ、ぺじまるが選ばれるのか</h2>
+
+      <div class="space-y-16 lg:space-y-20">
+        <article class="grid items-center gap-8 md:grid-cols-[auto,1fr] md:gap-12" data-reveal>
+          <img src="/assets/pejimaru/reason-sign.png" alt="木の看板を掲げる「まる」" class="mx-auto w-52 rotate-[-2deg] lg:w-64" width="1600" height="1600">
+          <div class="max-w-xl">
+            <h3 class="mb-3 text-2xl font-bold">完全丸投げ</h3>
+            <p class="leading-loose text-[#6B584F]">制作も、公開後の更新も、全部こちら。お客様は写真と原稿などの素材を用意するだけです。それでいて月額は、自分で作るツールとほぼ変わりません。</p>
+          </div>
+        </article>
+
+        <article class="max-w-xl md:ml-auto md:mr-16" data-reveal>
+          <h3 class="mb-3 text-2xl font-bold">差し替えは<span class="squiggle">無制限</span></h3>
+          <p class="leading-loose text-[#6B584F]">文言・写真の差し替えは、何度でもOK。「来週から料金を変えたい」「写真を新しいものに」も気軽に頼めて、公開したあともほったらかしになりません。</p>
+        </article>
+
+        <article class="max-w-xl md:ml-24" data-reveal>
+          <h3 class="mb-3 text-2xl font-bold">10ページまで込み</h3>
+          <p class="leading-loose text-[#6B584F]">トップ、サービス・メニュー、料金、店舗案内、お問い合わせ、ブログ。小さなお店に必要なページはだいたい全部入り、この価格帯では手厚い条件です。最初は必要最小限で公開し、あとから育てていくこともできます。</p>
+        </article>
+
+        <article class="grid items-center gap-8 md:grid-cols-[1fr,auto] md:gap-12" data-reveal>
+          <div class="max-w-xl md:justify-self-end">
+            <h3 class="mb-3 text-2xl font-bold">料金は明快</h3>
+            <p class="leading-loose text-[#6B584F]">プランは1本だけ。追加料金も、ページ追加・大きな作業は11,000円（税込）、多言語は1言語3,300円（税込）と、全部決まっています。「結局いくらかかるの？」がありません。</p>
+          </div>
+          <img src="/assets/pejimaru/reason-price.png" alt="大きな料金タグを持つ「まる」" class="mx-auto w-52 rotate-[2deg] lg:w-64" width="1600" height="1600">
+        </article>
+
+        <article class="grid items-center gap-8 md:grid-cols-[auto,1fr] md:gap-12" data-reveal>
+          <img src="/assets/pejimaru/reason-key.png" alt="店主に金の鍵を渡す「まる」" class="mx-auto w-72 rotate-[-1deg] lg:w-96" width="1920" height="1280">
+          <div class="max-w-xl">
+            <h3 class="mb-3 text-2xl font-bold">ドメインは、あなたの名義</h3>
+            <p class="leading-loose text-[#6B584F]">ドメインはお客様の資産です。名義はお客様のまま、管理だけを代行します。解約しても「取り戻せない」は、ぺじまるにはありません。ただし契約終了後は、更新の手続きはお客様ご自身でお願いすることになります。</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
+  <div class="bleed" style="background:#FFF3E7" aria-hidden="true"><svg class="wave wave-flip" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,58 C180,104 380,20 640,42 C900,64 1080,16 1440,54 L1440,120 L0,120 Z" fill="#FFF3E7"/></svg></div>
 
   <section id="price" class="page-section" aria-labelledby="price-heading">
     <p class="section-label mb-3" data-reveal>Price</p>
-    <h2 id="price-heading" class="section-title mb-10" data-reveal>料金は、これだけ。</h2>
-    <div class="grid gap-6 md:grid-cols-2" data-reveal-stagger="100">
-      <article class="card-polish relative rounded-[1.75rem] border-2 border-accent bg-card p-7 shadow-[0_16px_36px_rgba(255,122,89,0.14)]" data-reveal>
-        <span class="absolute -top-3 right-4 rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">おすすめ</span>
-        <h3 class="text-lg font-bold">年払い</h3>
-        <p class="mt-2 text-2xl font-extrabold text-coraldeep">月額換算 ¥5,500</p>
-        <p class="mt-3 text-sm text-[#6B584F]">66,000円／年。月払いより2ヶ月分お得です。</p>
-      </article>
-      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
-        <h3 class="text-lg font-bold">月払い</h3>
-        <p class="mt-2 text-2xl font-extrabold text-coraldeep">¥6,600／月</p>
-        <p class="mt-3 text-sm text-[#6B584F]">最低契約期間は6ヶ月です。</p>
-      </article>
-    </div>
-
-    <div class="mt-8 grid gap-6 lg:grid-cols-2">
-      <div class="rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
-        <h3 class="mb-4 text-lg font-bold">初期費用</h3>
-        <ul class="space-y-3 text-sm text-[#6B584F]">
-          <li class="flex items-baseline justify-between gap-4 border-b border-[#FFE7DB] pb-3"><span>初期構築費用</span><span class="font-bold text-ink">15,000円（税抜）</span></li>
-          <li class="flex items-baseline justify-between gap-4"><span>ドメイン取得・初期設定の代行<br><span class="text-xs text-[#A08B80]">独自ドメインをお持ちでない方のみ</span></span><span class="font-bold text-ink">5,000円（税抜）</span></li>
-        </ul>
+    <h2 id="price-heading" class="section-title tilt-l mb-12" data-reveal>料金は、<span class="squiggle">これだけ</span>。</h2>
+    <div class="board" data-reveal>
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <p class="mb-2"><span class="board-tag">おすすめ</span></p>
+          <h3 class="text-xl font-bold">年払い</h3>
+          <p class="mt-2 font-maru text-4xl font-black text-coraldeep">月額換算 ¥5,500</p>
+          <p class="mt-3 text-sm leading-relaxed text-[#6B584F]">66,000円／年。月払いより2ヶ月分お得です。</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold lg:mt-9">月払い</h3>
+          <p class="mt-2 font-maru text-4xl font-black text-coraldeep">¥6,600／月</p>
+          <p class="mt-3 text-sm leading-relaxed text-[#6B584F]">最低契約期間は6ヶ月です。</p>
+        </div>
       </div>
-      <div class="rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
-        <h3 class="mb-4 text-lg font-bold">追加料金（必要なときだけ）</h3>
-        <ul class="space-y-3 text-sm text-[#6B584F]">
-          <li class="flex items-baseline justify-between gap-4 border-b border-[#FFE7DB] pb-3"><span>ページの追加（11ページ目から）</span><span class="font-bold text-ink">1ページ 11,000円（税込）</span></li>
-          <li class="flex items-baseline justify-between gap-4 border-b border-[#FFE7DB] pb-3"><span>ページ増減・レイアウト変更など<br>（月2回までの無料枠を超えた分）</span><span class="font-bold text-ink">1種類 11,000円（税込）</span></li>
-          <li class="flex items-baseline justify-between gap-4 border-b border-[#FFE7DB] pb-3"><span>多言語オプション</span><span class="font-bold text-ink">1言語 3,300円（税込）</span></li>
-          <li class="flex items-baseline justify-between gap-4"><span>写真撮影</span><span class="font-bold text-ink">別途費用（外部業者をご紹介）</span></li>
-        </ul>
+
+      <hr class="my-9 border-t-[3px] border-dashed border-[#FFC9B8]">
+
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <h3 class="mb-3 text-lg font-bold">初期費用</h3>
+          <div class="menu-row"><span>初期構築費用</span><span class="dots" aria-hidden="true"></span><span class="menu-price">15,000円（税抜）</span></div>
+          <div class="menu-row"><span>ドメイン取得・初期設定の代行<br><span class="text-xs text-[#A08B80]">独自ドメインをお持ちでない方のみ</span></span><span class="dots" aria-hidden="true"></span><span class="menu-price">5,000円（税抜）</span></div>
+        </div>
+        <div>
+          <h3 class="mb-3 text-lg font-bold">追加料金（必要なときだけ）</h3>
+          <div class="menu-row"><span>ページの追加（11ページ目から）</span><span class="dots" aria-hidden="true"></span><span class="menu-price">1ページ 11,000円（税込）</span></div>
+          <div class="menu-row"><span>ページ増減・レイアウト変更など<br>（月2回までの無料枠を超えた分）</span><span class="dots" aria-hidden="true"></span><span class="menu-price">1種類 11,000円（税込）</span></div>
+          <div class="menu-row"><span>多言語オプション</span><span class="dots" aria-hidden="true"></span><span class="menu-price">1言語 3,300円（税込）</span></div>
+          <div class="menu-row"><span>写真撮影</span><span class="dots" aria-hidden="true"></span><span class="menu-price">別途費用（外部業者をご紹介）</span></div>
+        </div>
       </div>
     </div>
     <p class="mt-6 text-sm text-[#A08B80]" data-reveal>お支払いはクレジットカード（Stripeのサブスクリプション）です。年払いの返金ルールなど、詳しい条件はご契約時に利用規約でご案内します。</p>
   </section>
 
-  <section id="includes" class="page-section" aria-labelledby="includes-heading">
-    <p class="section-label mb-3" data-reveal>Includes</p>
-    <h2 id="includes-heading" class="section-title mb-10" data-reveal>プランに含まれるもの</h2>
-    <div class="rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)] lg:p-9" data-reveal>
-      <ul class="grid gap-x-8 gap-y-3 text-cocoa md:grid-cols-2">
-        <li><span class="pj-check" aria-hidden="true">✓</span>ホームページの初期構築（10ページまで）</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>サーバー・SSLの用意と管理</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>独自ドメインの管理代行（名義はお客様）</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>お問い合わせフォーム・地図・SNS連携</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>ブログ（お知らせの更新）</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>文言・写真の差し替え（無制限）</li>
-        <li><span class="pj-check" aria-hidden="true">✓</span>ページの増減・レイアウト変更など（月2回まで無料）</li>
+  <div class="bleed" style="background:#FFF9F1" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,58 C180,104 380,20 640,42 C900,64 1080,16 1440,54 L1440,120 L0,120 Z" fill="#FFF3E7"/></svg></div>
+  <section id="includes" class="page-section bleed bg-sand" aria-labelledby="includes-heading">
+    <div class="site-container">
+      <p class="section-label mb-3" data-reveal>Includes</p>
+      <h2 id="includes-heading" class="section-title tilt-r mb-10 text-right" data-reveal>プランに含まれるもの</h2>
+      <ul class="grid gap-x-10 gap-y-4 text-cocoa md:grid-cols-2" data-reveal>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">ホームページの初期構築（10ページまで）</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">サーバー・SSLの用意と管理</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">独自ドメインの管理代行（名義はお客様）</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">お問い合わせフォーム・地図・SNS連携</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">ブログ（お知らせの更新）</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">文言・写真の差し替え（無制限）</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">ページの増減・レイアウト変更など（月2回まで無料）</span></li>
       </ul>
-      <p class="mt-6 text-sm text-[#A08B80]">※素材（写真・原稿）のご用意は、お客様にお願いしています。</p>
-    </div>
+      <p class="mt-7 text-sm text-[#A08B80]" data-reveal>※素材（写真・原稿）のご用意は、お客様にお願いしています。</p>
 
-    <div class="mt-8 rounded-[1.75rem] border border-line bg-sand p-7" data-reveal>
-      <h3 class="mb-3 font-bold">対象外のもの</h3>
-      <p class="text-sm leading-relaxed text-[#8A766A]">ネットショップ・決済機能／予約システム／会員機能／独自システムとの連携／大規模なサイト<br>※内容によっては、別途お見積もりでご相談できる場合があります。</p>
+      <div class="mt-12 max-w-2xl rounded-3xl border-[2.5px] border-dashed border-[#E8B49E] p-7" data-reveal>
+        <h3 class="mb-3 font-bold">対象外のもの</h3>
+        <p class="text-sm leading-loose text-[#8A766A]">ネットショップ・決済機能／予約システム／会員機能／独自システムとの連携／大規模なサイト<br>※内容によっては、別途お見積もりでご相談できる場合があります。</p>
+      </div>
     </div>
   </section>
+  <div class="bleed" style="background:#FFF3E7" aria-hidden="true"><svg class="wave wave-flip" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,58 C180,104 380,20 640,42 C900,64 1080,16 1440,54 L1440,120 L0,120 Z" fill="#FFF3E7"/></svg></div>
 
   <section id="flow" class="page-section" aria-labelledby="flow-heading">
     <p class="section-label mb-3" data-reveal>Flow</p>
-    <h2 id="flow-heading" class="section-title mb-10" data-reveal>申込から公開まで</h2>
-    <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="80">
-      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 1</p><h3 class="mt-2 font-bold">お問い合わせ</h3><p class="mt-2 text-sm text-[#6B584F]">まずはフォームから、お気軽にどうぞ。</p></li>
-      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 2</p><h3 class="mt-2 font-bold">ヒアリング</h3><p class="mt-2 text-sm text-[#6B584F]">サイトの目的・必要なページ・素材を確認します。</p></li>
-      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 3</p><h3 class="mt-2 font-bold">ご契約・初期費用のお支払い</h3><p class="mt-2 text-sm text-[#6B584F]">料金と条件に納得いただいてから、スタートします。</p></li>
-      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 4</p><h3 class="mt-2 font-bold">素材のご用意</h3><p class="mt-2 text-sm text-[#6B584F]">写真・原稿をご用意ください。ドメインの取得代行が必要な場合は、当方で手続きします。</p></li>
-      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 5</p><h3 class="mt-2 font-bold">構築</h3><p class="mt-2 text-sm text-[#6B584F]">素材が揃ってから、1週間が制作期間の目安です。</p></li>
-      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 6</p><h3 class="mt-2 font-bold">ご確認</h3><p class="mt-2 text-sm text-[#6B584F]">仕上がりをご確認いただきます。</p></li>
-      <li class="rounded-[1.5rem] border-2 border-accent bg-sand p-6 shadow-[0_10px_30px_rgba(255,122,89,0.10)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 7</p><h3 class="mt-2 font-bold">公開・運用開始</h3><p class="mt-2 text-sm text-[#6B584F]">ここからが本番。日々の更新は、丸投げでどうぞ。</p></li>
+    <h2 id="flow-heading" class="section-title tilt-l mb-10" data-reveal>申込から公開まで</h2>
+    <img src="/assets/pejimaru/flow.png" alt="小道を歩く「まる」と、その先にある小さなお店" class="mb-14 w-full" width="2240" height="1120" data-reveal>
+    <ol class="space-y-10">
+      <li class="flex max-w-xl items-start gap-5" data-reveal>
+        <span class="step-num">1</span>
+        <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 1</p><h3 class="mt-1 font-bold">お問い合わせ</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">まずはフォームから、お気軽にどうぞ。</p></div>
+      </li>
+      <li class="flex max-w-xl items-start gap-5 md:ml-20" data-reveal>
+        <span class="step-num">2</span>
+        <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 2</p><h3 class="mt-1 font-bold">ヒアリング</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">サイトの目的・必要なページ・素材を確認します。</p></div>
+      </li>
+      <li class="flex max-w-xl items-start gap-5 md:ml-40" data-reveal>
+        <span class="step-num">3</span>
+        <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 3</p><h3 class="mt-1 font-bold">ご契約・初期費用のお支払い</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">料金と条件に納得いただいてから、スタートします。</p></div>
+      </li>
+      <li class="flex max-w-xl items-start gap-5 md:ml-56" data-reveal>
+        <span class="step-num">4</span>
+        <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 4</p><h3 class="mt-1 font-bold">素材のご用意</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">写真・原稿をご用意ください。ドメインの取得代行が必要な場合は、当方で手続きします。</p></div>
+      </li>
+      <li class="flex max-w-xl items-start gap-5 md:ml-40" data-reveal>
+        <span class="step-num">5</span>
+        <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 5</p><h3 class="mt-1 font-bold">構築</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">素材が揃ってから、1週間が制作期間の目安です。</p></div>
+      </li>
+      <li class="flex max-w-xl items-start gap-5 md:ml-20" data-reveal>
+        <span class="step-num">6</span>
+        <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 6</p><h3 class="mt-1 font-bold">ご確認</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">仕上がりをご確認いただきます。</p></div>
+      </li>
+      <li class="step-goal flex max-w-xl items-start gap-5" data-reveal>
+        <span class="step-num">7</span>
+        <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 7</p><h3 class="mt-1 font-bold">公開・運用開始</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">ここからが本番。日々の更新は、丸投げでどうぞ。</p></div>
+      </li>
     </ol>
   </section>
 
-  <section id="contact" class="page-section contact-cta" aria-labelledby="contact-heading">
-    <div class="contact-cta__inner">
+  <div class="bleed" style="background:#FFF9F1" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,58 C180,104 380,20 640,42 C900,64 1080,16 1440,54 L1440,120 L0,120 Z" fill="#FF7A59"/></svg></div>
+  <section id="contact" class="page-section contact-cta bleed" aria-labelledby="contact-heading">
+    <div class="contact-cta__inner site-container">
       <p class="contact-badge" data-reveal><span class="contact-badge__dot" aria-hidden="true"></span>Contact</p>
       <h2 id="contact-heading" class="contact-cta__title" data-reveal>まず、無料相談から。</h2>
       <p class="contact-cta__lead" data-reveal>「うちの店でも使える？」「今のホームページを引き継げる？」<br>そんな疑問からで大丈夫です。まずはお気軽にご相談ください。</p>
