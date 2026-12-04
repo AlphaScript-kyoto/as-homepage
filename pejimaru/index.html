@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
@@ -23,12 +23,92 @@
   <link rel="icon" href="/assets/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { base:'#111827', accent:'#3B82F6', card:'#1F2937' }, fontFamily:{ sans:['Noto Sans JP','sans-serif'] } } } }
+    tailwind.config = { theme: { extend: { colors: { base:'#FFF9F1', accent:'#FF7A59', coraldeep:'#E8502F', card:'#FFFFFF', ink:'#3E3230', cocoa:'#5C4A42', sand:'#FFF3E7', line:'#FFE0D1' }, fontFamily:{ sans:['Noto Sans JP','sans-serif'], maru:['Zen Maru Gothic','Noto Sans JP','sans-serif'] } } } }
   </script>
   <link rel="stylesheet" href="/css/polish.css">
+  <style>
+    /* ── ぺじまる POPテーマ（このページ専用の上書き） ── */
+    :root {
+      --as-accent: #FF7A59;
+      --as-accent-hover: #F96138;
+      --as-accent-glow: rgba(255, 122, 89, 0.35);
+      --as-card: #FFFFFF;
+    }
+    body {
+      background-color: #FFF9F1;
+      background-image:
+        radial-gradient(640px 320px at 88% -40px, rgba(255, 170, 140, 0.28), rgba(255, 170, 140, 0) 60%),
+        radial-gradient(560px 300px at 4% 140px, rgba(255, 205, 180, 0.22), rgba(255, 205, 180, 0) 60%);
+      background-repeat: no-repeat;
+    }
+    h1, h2, h3 {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      color: #3E3230;
+    }
+    .hero-title { letter-spacing: 0; }
+    .section-title { letter-spacing: 0; }
+    .site-header-brand {
+      background: #1F2937;
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+    }
+    .site-header-logo { filter: none; height: 2.1rem; }
+    .btn-cta { border-radius: 999px; }
+    .btn-cta-primary {
+      background: linear-gradient(135deg, #FF8A66, #FF6B4A);
+      box-shadow: 0 8px 20px rgba(255, 122, 89, 0.30);
+    }
+    .btn-cta-primary:hover {
+      background: #F96138;
+      box-shadow: 0 12px 26px rgba(255, 122, 89, 0.40);
+    }
+    .btn-cta-secondary {
+      background-color: #FFFFFF;
+      color: #E8502F;
+      border-color: #FFC9B8;
+    }
+    .btn-cta-secondary:hover {
+      border-color: #FF7A59;
+      color: #E8502F;
+      box-shadow: 0 8px 20px rgba(255, 122, 89, 0.18);
+    }
+    .card-polish:hover { box-shadow: 0 16px 36px rgba(255, 122, 89, 0.16); }
+    .pj-check { color: #FF7A59; font-weight: 900; margin-right: 0.4rem; }
+    .contact-cta {
+      border-radius: 2rem;
+      border: 1px solid #FFD9CC;
+      background: linear-gradient(165deg, #FFF6EC 0%, #FFE7D8 55%, #FFDAC6 100%);
+      box-shadow: 0 20px 44px rgba(255, 122, 89, 0.14);
+    }
+    .contact-badge {
+      border-color: rgba(255, 122, 89, 0.55);
+      background: #FFFFFF;
+      color: #E8502F;
+    }
+    .contact-cta__title { color: #3E3230; letter-spacing: 0; }
+    .contact-cta__lead { color: #6B584F; }
+    .btn-contact-glow {
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FF8A66, #FF6B4A);
+      box-shadow: 0 12px 28px rgba(255, 122, 89, 0.38);
+    }
+    .btn-contact-glow:hover {
+      background: #F96138;
+      box-shadow: 0 16px 34px rgba(255, 122, 89, 0.45);
+    }
+    .contact-cta__note { color: #B08D7D; }
+    .site-footer {
+      background: #FFF1E4;
+      border-top: 1px solid #FFE0D1;
+    }
+    .site-footer__brand { color: #3E3230; }
+    .site-footer__x, .site-footer__github { color: #7A675C; }
+    .site-footer__x:hover, .site-footer__github:hover { color: #E8502F; }
+    .site-footer__copy { color: #BFA294; }
+  </style>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -51,23 +131,23 @@
     }
   </script>
 </head>
-<body class="bg-base text-slate-100 font-sans">
-<header class="site-header sticky top-0 z-50 border-b border-slate-800 bg-base/90 backdrop-blur">
+<body class="bg-base text-cocoa font-sans">
+<header class="site-header sticky top-0 z-50 border-b border-line bg-base/90 backdrop-blur">
   <div class="site-container flex items-center justify-between py-2 lg:py-3">
     <a href="/" class="site-header-brand"><img src="/assets/logo.png" alt="Alpha Script" class="site-header-logo"></a>
-    <button id="menu-btn" class="md:hidden rounded border border-slate-700 px-3 py-2 text-sm">MENU</button>
+    <button id="menu-btn" class="md:hidden rounded-full border border-[#FFC9B8] bg-white px-4 py-2 text-sm text-ink">MENU</button>
     <nav id="menu" class="hidden md:block">
       <ul class="flex items-center gap-6 text-sm font-medium">
-        <li><a href="/" class="text-slate-300 hover:text-accent">Home</a></li>
-        <li><a href="/about/" class="text-slate-300 hover:text-accent">About</a></li>
-        <li><a href="/services/" class="text-accent">Services</a></li>
-        <li><a href="/works/" class="text-slate-300 hover:text-accent">Works</a></li>
-        <li><a href="/blog/" class="text-slate-300 hover:text-accent">Blog</a></li>
-        <li><a href="/contact/" class="rounded bg-accent px-4 py-2 text-white hover:bg-blue-500">Contact</a></li>
+        <li><a href="/" class="text-[#6B584F] hover:text-accent">Home</a></li>
+        <li><a href="/about/" class="text-[#6B584F] hover:text-accent">About</a></li>
+        <li><a href="/services/" class="font-bold text-coraldeep">Services</a></li>
+        <li><a href="/works/" class="text-[#6B584F] hover:text-accent">Works</a></li>
+        <li><a href="/blog/" class="text-[#6B584F] hover:text-accent">Blog</a></li>
+        <li><a href="/contact/" class="rounded-full bg-accent px-4 py-2 text-white hover:bg-[#F96138]">Contact</a></li>
       </ul>
     </nav>
   </div>
-  <nav id="mobile-menu" class="hidden border-t border-slate-800 px-6 py-4 md:hidden">
+  <nav id="mobile-menu" class="hidden border-t border-line px-6 py-4 md:hidden">
     <ul class="space-y-3 text-sm">
       <li><a href="/">Home</a></li>
       <li><a href="/about/">About</a></li>
@@ -81,15 +161,13 @@
 
 <main class="page-main site-container">
   <section class="page-section text-center" aria-labelledby="pejimaru-heading">
-    <p class="hero-eyebrow mb-6 text-sm uppercase text-accent" data-reveal>ホームページ制作・運用サブスクリプション</p>
-    <div class="mx-auto mb-8 max-w-xl rounded-3xl bg-white p-6 shadow-lg lg:p-8" data-reveal>
-      <img src="/assets/pejimaru-logo.png" alt="ぺじまる" class="mx-auto w-full max-w-md text-2xl font-extrabold text-slate-900" width="1000" height="521">
-    </div>
-    <h1 id="pejimaru-heading" class="hero-title mb-5 text-slate-50" data-reveal>
+    <p class="hero-eyebrow mb-6 text-sm uppercase text-coraldeep" data-reveal>ホームページ制作・運用サブスクリプション</p>
+    <img src="/assets/pejimaru-logo.png" alt="ぺじまる" class="mx-auto mb-8 w-full max-w-md" width="1000" height="521" data-reveal>
+    <h1 id="pejimaru-heading" class="hero-title mb-5 text-ink" data-reveal>
       <span class="hero-title-line">ホームページ、</span>
       <span class="hero-title-line">まるごとおまかせ。</span>
     </h1>
-    <p class="mx-auto mb-8 max-w-2xl text-base text-slate-300 lg:text-lg" data-reveal>作るのも、直すのも、全部こちらでやります。<br>「ぺじまる」は、ページ作りから日々の更新まで丸投げできる、小さなお店・事業者のための月額制ホームページサービスです。</p>
+    <p class="mx-auto mb-8 max-w-2xl text-base text-[#6B584F] lg:text-lg" data-reveal>作るのも、直すのも、全部こちらでやります。<br>「ぺじまる」は、ページ作りから日々の更新まで丸投げできる、小さなお店・事業者のための月額制ホームページサービスです。</p>
     <div class="hero-cta-row justify-center" data-reveal>
       <a href="/contact/" class="btn-cta btn-cta-primary">無料で相談する</a>
       <a href="#price" class="btn-cta btn-cta-secondary">料金を見る</a>
@@ -99,32 +177,32 @@
   <section id="features" class="page-section" aria-labelledby="features-heading">
     <p class="section-label mb-3" data-reveal>Features</p>
     <h2 id="features-heading" class="section-title mb-4" data-reveal>ぺじまるが「まる」な、5つの理由</h2>
-    <p class="mb-10 max-w-4xl text-slate-300 lg:text-lg" data-reveal>自分で作るツールとほぼ変わらない月額で、作るのも直すのも丸投げできます。</p>
+    <p class="mb-10 max-w-4xl text-[#6B584F] lg:text-lg" data-reveal>自分で作るツールとほぼ変わらない月額で、作るのも直すのも丸投げできます。</p>
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="100">
-      <article class="card-polish rounded-xl border border-slate-800 bg-card p-7" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-xl text-accent">🎨</div>
+      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">🎨</div>
         <h3 class="mb-2 text-lg font-bold">完全丸投げ</h3>
-        <p class="text-sm text-slate-300">制作も、公開後の更新も、全部こちら。お客様は写真と原稿などの素材を用意するだけです。</p>
+        <p class="text-sm text-[#6B584F]">制作も、公開後の更新も、全部こちら。お客様は写真と原稿などの素材を用意するだけです。</p>
       </article>
-      <article class="card-polish rounded-xl border border-slate-800 bg-card p-7" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-xl text-accent">♾️</div>
+      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">♾️</div>
         <h3 class="mb-2 text-lg font-bold">差し替えは無制限</h3>
-        <p class="text-sm text-slate-300">文言・写真の差し替えは、何度でもOK。「来週から料金を変えたい」「写真を新しいものに」も、気軽に頼めます。</p>
+        <p class="text-sm text-[#6B584F]">文言・写真の差し替えは、何度でもOK。「来週から料金を変えたい」「写真を新しいものに」も、気軽に頼めます。</p>
       </article>
-      <article class="card-polish rounded-xl border border-slate-800 bg-card p-7" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-xl text-accent">📄</div>
+      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">📄</div>
         <h3 class="mb-2 text-lg font-bold">10ページまで込み</h3>
-        <p class="text-sm text-slate-300">トップ、サービス・メニュー、料金、店舗案内、お問い合わせ、ブログ。小さなお店に必要なページは、だいたい全部入ります。</p>
+        <p class="text-sm text-[#6B584F]">トップ、サービス・メニュー、料金、店舗案内、お問い合わせ、ブログ。小さなお店に必要なページは、だいたい全部入ります。</p>
       </article>
-      <article class="card-polish rounded-xl border border-slate-800 bg-card p-7" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-xl text-accent">💴</div>
+      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">💴</div>
         <h3 class="mb-2 text-lg font-bold">料金はワンプライス</h3>
-        <p class="text-sm text-slate-300">プランは1本だけ。追加作業も1件11,000円と決まっているので、「結局いくらかかるの？」がありません。</p>
+        <p class="text-sm text-[#6B584F]">プランは1本だけ。追加作業も1件11,000円と決まっているので、「結局いくらかかるの？」がありません。</p>
       </article>
-      <article class="card-polish rounded-xl border border-slate-800 bg-card p-7" data-reveal>
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-xl text-accent">🔑</div>
+      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl text-accent">🔑</div>
         <h3 class="mb-2 text-lg font-bold">ドメインは、あなたの名義</h3>
-        <p class="text-sm text-slate-300">ドメインはお客様の資産です。名義はお客様のまま、管理だけを代行します。解約しても「取り戻せない」は、ぺじまるにはありません。</p>
+        <p class="text-sm text-[#6B584F]">ドメインはお客様の資産です。名義はお客様のまま、管理だけを代行します。解約しても「取り戻せない」は、ぺじまるにはありません。</p>
       </article>
     </div>
   </section>
@@ -133,59 +211,59 @@
     <p class="section-label mb-3" data-reveal>Price</p>
     <h2 id="price-heading" class="section-title mb-10" data-reveal>料金は、これだけ。</h2>
     <div class="grid gap-6 md:grid-cols-2" data-reveal-stagger="100">
-      <article class="card-polish relative rounded-xl border-2 border-accent bg-card p-7" data-reveal>
-        <span class="absolute -top-3 right-4 rounded-full bg-accent px-3 py-1 text-xs font-bold">おすすめ</span>
+      <article class="card-polish relative rounded-[1.75rem] border-2 border-accent bg-card p-7 shadow-[0_16px_36px_rgba(255,122,89,0.14)]" data-reveal>
+        <span class="absolute -top-3 right-4 rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">おすすめ</span>
         <h3 class="text-lg font-bold">年払い</h3>
-        <p class="mt-2 text-2xl font-extrabold text-accent">月額換算 ¥5,500</p>
-        <p class="mt-3 text-sm text-slate-300">66,000円／年。月払いより2ヶ月分お得です。</p>
+        <p class="mt-2 text-2xl font-extrabold text-coraldeep">月額換算 ¥5,500</p>
+        <p class="mt-3 text-sm text-[#6B584F]">66,000円／年。月払いより2ヶ月分お得です。</p>
       </article>
-      <article class="card-polish rounded-xl border border-slate-800 bg-card p-7" data-reveal>
+      <article class="card-polish rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
         <h3 class="text-lg font-bold">月払い</h3>
-        <p class="mt-2 text-2xl font-extrabold text-accent">¥6,600／月</p>
-        <p class="mt-3 text-sm text-slate-300">最低契約期間は6ヶ月です。</p>
+        <p class="mt-2 text-2xl font-extrabold text-coraldeep">¥6,600／月</p>
+        <p class="mt-3 text-sm text-[#6B584F]">最低契約期間は6ヶ月です。</p>
       </article>
     </div>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
-      <div class="rounded-xl border border-slate-800 bg-card p-7" data-reveal>
+      <div class="rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
         <h3 class="mb-4 text-lg font-bold">初期費用</h3>
-        <ul class="space-y-3 text-sm text-slate-300">
-          <li class="flex items-baseline justify-between gap-4 border-b border-slate-800 pb-3"><span>初期構築費用</span><span class="font-bold text-slate-100">15,000円（税抜）</span></li>
-          <li class="flex items-baseline justify-between gap-4"><span>ドメイン取得・初期設定の代行<br><span class="text-xs text-slate-400">独自ドメインをお持ちでない方のみ</span></span><span class="font-bold text-slate-100">5,000円（税抜）</span></li>
+        <ul class="space-y-3 text-sm text-[#6B584F]">
+          <li class="flex items-baseline justify-between gap-4 border-b border-[#FFE7DB] pb-3"><span>初期構築費用</span><span class="font-bold text-ink">15,000円（税抜）</span></li>
+          <li class="flex items-baseline justify-between gap-4"><span>ドメイン取得・初期設定の代行<br><span class="text-xs text-[#A08B80]">独自ドメインをお持ちでない方のみ</span></span><span class="font-bold text-ink">5,000円（税抜）</span></li>
         </ul>
       </div>
-      <div class="rounded-xl border border-slate-800 bg-card p-7" data-reveal>
+      <div class="rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal>
         <h3 class="mb-4 text-lg font-bold">追加料金（必要なときだけ）</h3>
-        <ul class="space-y-3 text-sm text-slate-300">
-          <li class="flex items-baseline justify-between gap-4 border-b border-slate-800 pb-3"><span>ページの追加（11ページ目から）</span><span class="font-bold text-slate-100">1ページ 11,000円（税込）</span></li>
-          <li class="flex items-baseline justify-between gap-4 border-b border-slate-800 pb-3"><span>ページ増減・レイアウト変更など<br>（月2回までの無料枠を超えた分）</span><span class="font-bold text-slate-100">1件 11,000円（税込）</span></li>
-          <li class="flex items-baseline justify-between gap-4 border-b border-slate-800 pb-3"><span>多言語オプション</span><span class="font-bold text-slate-100">1言語 3,300円（税込）</span></li>
-          <li class="flex items-baseline justify-between gap-4"><span>写真撮影</span><span class="font-bold text-slate-100">別途費用（外部業者をご紹介）</span></li>
+        <ul class="space-y-3 text-sm text-[#6B584F]">
+          <li class="flex items-baseline justify-between gap-4 border-b border-[#FFE7DB] pb-3"><span>ページの追加（11ページ目から）</span><span class="font-bold text-ink">1ページ 11,000円（税込）</span></li>
+          <li class="flex items-baseline justify-between gap-4 border-b border-[#FFE7DB] pb-3"><span>ページ増減・レイアウト変更など<br>（月2回までの無料枠を超えた分）</span><span class="font-bold text-ink">1件 11,000円（税込）</span></li>
+          <li class="flex items-baseline justify-between gap-4 border-b border-[#FFE7DB] pb-3"><span>多言語オプション</span><span class="font-bold text-ink">1言語 3,300円（税込）</span></li>
+          <li class="flex items-baseline justify-between gap-4"><span>写真撮影</span><span class="font-bold text-ink">別途費用（外部業者をご紹介）</span></li>
         </ul>
       </div>
     </div>
-    <p class="mt-6 text-sm text-slate-400" data-reveal>お支払いはクレジットカード（Stripeのサブスクリプション）です。年払いの返金ルールなど、詳しい条件はご契約時に利用規約でご案内します。</p>
+    <p class="mt-6 text-sm text-[#A08B80]" data-reveal>お支払いはクレジットカード（Stripeのサブスクリプション）です。年払いの返金ルールなど、詳しい条件はご契約時に利用規約でご案内します。</p>
   </section>
 
   <section id="includes" class="page-section" aria-labelledby="includes-heading">
     <p class="section-label mb-3" data-reveal>Includes</p>
     <h2 id="includes-heading" class="section-title mb-10" data-reveal>プランに含まれるもの</h2>
-    <div class="rounded-xl border border-slate-800 bg-card p-7 lg:p-9" data-reveal>
-      <ul class="grid gap-x-8 gap-y-3 text-slate-200 md:grid-cols-2">
-        <li>✓ ホームページの初期構築（10ページまで）</li>
-        <li>✓ サーバー・SSLの用意と管理</li>
-        <li>✓ 独自ドメインの管理代行（名義はお客様）</li>
-        <li>✓ お問い合わせフォーム・地図・SNS連携</li>
-        <li>✓ ブログ（お知らせの更新）</li>
-        <li>✓ 文言・写真の差し替え（無制限）</li>
-        <li>✓ ページの増減・レイアウト変更など（月2回まで無料）</li>
+    <div class="rounded-[1.75rem] border border-line bg-card p-7 shadow-[0_10px_30px_rgba(255,122,89,0.07)] lg:p-9" data-reveal>
+      <ul class="grid gap-x-8 gap-y-3 text-cocoa md:grid-cols-2">
+        <li><span class="pj-check" aria-hidden="true">✓</span>ホームページの初期構築（10ページまで）</li>
+        <li><span class="pj-check" aria-hidden="true">✓</span>サーバー・SSLの用意と管理</li>
+        <li><span class="pj-check" aria-hidden="true">✓</span>独自ドメインの管理代行（名義はお客様）</li>
+        <li><span class="pj-check" aria-hidden="true">✓</span>お問い合わせフォーム・地図・SNS連携</li>
+        <li><span class="pj-check" aria-hidden="true">✓</span>ブログ（お知らせの更新）</li>
+        <li><span class="pj-check" aria-hidden="true">✓</span>文言・写真の差し替え（無制限）</li>
+        <li><span class="pj-check" aria-hidden="true">✓</span>ページの増減・レイアウト変更など（月2回まで無料）</li>
       </ul>
-      <p class="mt-6 text-sm text-slate-400">※素材（写真・原稿）のご用意は、お客様にお願いしています。</p>
+      <p class="mt-6 text-sm text-[#A08B80]">※素材（写真・原稿）のご用意は、お客様にお願いしています。</p>
     </div>
 
-    <div class="mt-8 rounded-xl border border-slate-800 bg-slate-900/40 p-7" data-reveal>
-      <h3 class="mb-3 font-bold text-slate-200">対象外のもの</h3>
-      <p class="text-sm leading-relaxed text-slate-400">ネットショップ・決済機能／予約システム／会員機能／独自システムとの連携／大規模なサイト<br>※内容によっては、別途お見積もりでご相談できる場合があります。</p>
+    <div class="mt-8 rounded-[1.75rem] border border-line bg-sand p-7" data-reveal>
+      <h3 class="mb-3 font-bold">対象外のもの</h3>
+      <p class="text-sm leading-relaxed text-[#8A766A]">ネットショップ・決済機能／予約システム／会員機能／独自システムとの連携／大規模なサイト<br>※内容によっては、別途お見積もりでご相談できる場合があります。</p>
     </div>
   </section>
 
@@ -193,13 +271,13 @@
     <p class="section-label mb-3" data-reveal>Flow</p>
     <h2 id="flow-heading" class="section-title mb-10" data-reveal>申込から公開まで</h2>
     <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="80">
-      <li class="rounded-xl border border-slate-800 bg-card p-6" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-accent">Step 1</p><h3 class="mt-2 font-bold">お問い合わせ</h3><p class="mt-2 text-sm text-slate-300">まずはフォームから、お気軽にどうぞ。</p></li>
-      <li class="rounded-xl border border-slate-800 bg-card p-6" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-accent">Step 2</p><h3 class="mt-2 font-bold">ヒアリング</h3><p class="mt-2 text-sm text-slate-300">サイトの目的・必要なページ・素材を確認します。</p></li>
-      <li class="rounded-xl border border-slate-800 bg-card p-6" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-accent">Step 3</p><h3 class="mt-2 font-bold">ご契約・初期費用のお支払い</h3><p class="mt-2 text-sm text-slate-300">料金と条件に納得いただいてから、スタートします。</p></li>
-      <li class="rounded-xl border border-slate-800 bg-card p-6" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-accent">Step 4</p><h3 class="mt-2 font-bold">素材のご用意</h3><p class="mt-2 text-sm text-slate-300">写真・原稿をご用意ください。ドメインの取得代行が必要な場合は、当方で手続きします。</p></li>
-      <li class="rounded-xl border border-slate-800 bg-card p-6" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-accent">Step 5</p><h3 class="mt-2 font-bold">構築</h3><p class="mt-2 text-sm text-slate-300">素材が揃ってから、1週間が制作期間の目安です。</p></li>
-      <li class="rounded-xl border border-slate-800 bg-card p-6" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-accent">Step 6</p><h3 class="mt-2 font-bold">ご確認</h3><p class="mt-2 text-sm text-slate-300">仕上がりをご確認いただきます。</p></li>
-      <li class="rounded-xl border-2 border-accent bg-card p-6" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-accent">Step 7</p><h3 class="mt-2 font-bold">公開・運用開始</h3><p class="mt-2 text-sm text-slate-300">ここからが本番。日々の更新は、丸投げでどうぞ。</p></li>
+      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 1</p><h3 class="mt-2 font-bold">お問い合わせ</h3><p class="mt-2 text-sm text-[#6B584F]">まずはフォームから、お気軽にどうぞ。</p></li>
+      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 2</p><h3 class="mt-2 font-bold">ヒアリング</h3><p class="mt-2 text-sm text-[#6B584F]">サイトの目的・必要なページ・素材を確認します。</p></li>
+      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 3</p><h3 class="mt-2 font-bold">ご契約・初期費用のお支払い</h3><p class="mt-2 text-sm text-[#6B584F]">料金と条件に納得いただいてから、スタートします。</p></li>
+      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 4</p><h3 class="mt-2 font-bold">素材のご用意</h3><p class="mt-2 text-sm text-[#6B584F]">写真・原稿をご用意ください。ドメインの取得代行が必要な場合は、当方で手続きします。</p></li>
+      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 5</p><h3 class="mt-2 font-bold">構築</h3><p class="mt-2 text-sm text-[#6B584F]">素材が揃ってから、1週間が制作期間の目安です。</p></li>
+      <li class="rounded-[1.5rem] border border-line bg-card p-6 shadow-[0_10px_30px_rgba(255,122,89,0.07)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 6</p><h3 class="mt-2 font-bold">ご確認</h3><p class="mt-2 text-sm text-[#6B584F]">仕上がりをご確認いただきます。</p></li>
+      <li class="rounded-[1.5rem] border-2 border-accent bg-sand p-6 shadow-[0_10px_30px_rgba(255,122,89,0.10)]" data-reveal><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 7</p><h3 class="mt-2 font-bold">公開・運用開始</h3><p class="mt-2 text-sm text-[#6B584F]">ここからが本番。日々の更新は、丸投げでどうぞ。</p></li>
     </ol>
   </section>
 
