@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ぺじまる | ホームページ、まるごとおまかせ | Alpha Script</title>
-  <meta name="description" content="ぺじまるは、ホームページの制作から日々の更新まで「まるごとおまかせ」できる月額制サービス。10ページまで込み、文言・写真の差し替えは無制限、料金プランは1本だけ。月払い6,600円／年払い月額換算5,500円。">
+  <meta name="description" content="ぺじまるは、ホームページの制作から日々の更新まで「まるごとおまかせ」できる月額制サービス。10ページまで込み、文言・写真の差し替えは無制限、料金プランは1本だけ。月払い6,600円（税込）／年払いなら月額換算5,500円（税込）。">
   <link rel="canonical" href="https://alphascript.jp/pejimaru/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Alpha Script">
@@ -12,14 +12,14 @@
   <meta property="og:title" content="ぺじまる | ホームページ、まるごとおまかせ">
   <meta property="og:description" content="制作も更新も、全部おまかせ。10ページまで込み・差し替え無制限・プラン1本の月額制ホームページサービス「ぺじまる」。">
   <meta property="og:url" content="https://alphascript.jp/pejimaru/">
-  <meta property="og:image" content="https://alphascript.jp/assets/og-image.png">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="537">
-  <meta property="og:image:alt" content="Alpha Script - あなた専属のWeb運用エンジニア">
+  <meta property="og:image" content="https://alphascript.jp/assets/pejimaru/hero.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1600">
+  <meta property="og:image:alt" content="ぺじまるのマスコット「まる」が、店主からノートパソコンを受け取るイラスト">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ぺじまる | ホームページ、まるごとおまかせ">
   <meta name="twitter:description" content="制作も更新も、全部おまかせ。10ページまで込み・差し替え無制限・プラン1本の月額制ホームページサービス「ぺじまる」。">
-  <meta name="twitter:image" content="https://alphascript.jp/assets/og-image.png">
+  <meta name="twitter:image" content="https://alphascript.jp/assets/pejimaru/hero.png">
   <link rel="icon" href="/assets/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,7 +239,12 @@
     .site-footer__brand { color: #3E3230; }
     .site-footer__x, .site-footer__github { color: #7A675C; }
     .site-footer__x:hover, .site-footer__github:hover { color: #E8502F; }
-    .site-footer__copy { color: #BFA294; }
+    .site-footer__copy { color: #8A766A; }
+    img[src^="/assets/pejimaru/"] { mix-blend-mode: multiply; }
+    .site-footer__legal { width: 100%; margin: 0; font-size: 0.82rem; }
+    .site-footer__legal a { color: #7A675C; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .site-footer__legal a:hover { color: #E8502F; }
+    .price-note a { color: #E8502F; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   </style>
   <script type="application/ld+json">
     {
@@ -344,11 +349,12 @@
       <img src="/assets/pejimaru/solution.png" alt="接客に専念する店主と、隅の小さな机でサイトを更新する「まる」" class="w-full rotate-[-1deg]" width="1920" height="1280" data-reveal>
       <ul class="space-y-6 text-cocoa" data-reveal>
         <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">制作も更新も丸投げ。お客様の手間は、素材を用意するだけ</span></li>
-        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">月額5,500円〜の定額制。初期費用も15,000円（税抜）で、大きな負担なく始められます</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">年払いなら月額換算5,500円（税込）の定額制。初期費用も16,500円（税込）で、大きな負担なく始められます</span></li>
         <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">名刺代わりの小さなページからでも始められます。必要最小限で公開して、あとからページを育てていけます</span></li>
         <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">文言・写真の差し替えは無制限。いつでも最新の情報に保てます</span></li>
         <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">料金は全部表に出ています。追加ページは1ページ11,000円（税込）、月2回を超える大きな作業は1種類11,000円（税込）です</span></li>
         <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">ドメインはお客様の名義。解約したからといって取り上げられることはありません（契約終了後の更新手続きは、お客様ご自身での対応となります）</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">解約のときは、作ったサイトのデータ（HTML一式）をお申し出いただければお渡しします。ドメインは、契約終了後1ヶ月以内にお申し出がなければ更新せず、期限をもって失効します</span></li>
       </ul>
     </div>
   </section>
@@ -364,24 +370,26 @@
           <img src="/assets/pejimaru/reason-sign.png" alt="木の看板を掲げる「まる」" class="mx-auto w-52 rotate-[-2deg] lg:w-64" width="1600" height="1600">
           <div class="max-w-xl">
             <h3 class="mb-3 text-2xl font-bold">完全丸投げ</h3>
-            <p class="leading-loose text-[#6B584F]">制作も、公開後の更新も、全部こちら。お客様は写真と原稿などの素材を用意するだけです。それでいて月額は、自分で作るツールとほぼ変わりません。</p>
+            <p class="leading-loose text-[#6B584F]">制作も、公開後の更新も、全部こちら。お客様は写真と原稿などの素材を用意するだけです。月額は6,600円（税込）から。作る時間も、直す手間も、かかりません。</p>
           </div>
         </article>
 
-        <article class="max-w-xl md:ml-auto md:mr-16" data-reveal>
+        <div class="grid items-start gap-12 md:grid-cols-2 md:gap-10">
+        <article data-reveal>
           <h3 class="mb-3 text-2xl font-bold">差し替えは<span class="squiggle">無制限</span></h3>
-          <p class="leading-loose text-[#6B584F]">文言・写真の差し替えは、何度でもOK。「来週から料金を変えたい」「写真を新しいものに」も気軽に頼めて、公開したあともほったらかしになりません。</p>
+          <p class="leading-loose text-[#6B584F]">文言・写真の差し替えは、何度でもOK。文章の直し、写真の差し替え、営業時間やメニューの料金の変更など、ページの形を変えない直しが「差し替え」です。「来週から料金を変えたい」「写真を新しいものに」も気軽に頼めて、公開したあともほったらかしになりません。</p>
         </article>
 
-        <article class="max-w-xl md:ml-24" data-reveal>
+        <article class="md:mt-24" data-reveal>
           <h3 class="mb-3 text-2xl font-bold">10ページまで込み</h3>
-          <p class="leading-loose text-[#6B584F]">トップ、サービス・メニュー、料金、店舗案内、お問い合わせ、ブログ。小さなお店に必要なページはだいたい全部入り、この価格帯では手厚い条件です。最初は必要最小限で公開し、あとから育てていくこともできます。</p>
+          <p class="leading-loose text-[#6B584F]">トップ、サービス・メニュー、料金、店舗案内、お問い合わせ、ブログ。小さなお店に必要なページはだいたい全部入りです。最初は必要最小限で公開し、あとから育てていくこともできます。</p>
         </article>
+        </div>
 
         <article class="grid items-center gap-8 md:grid-cols-[1fr,auto] md:gap-12" data-reveal>
           <div class="max-w-xl md:justify-self-end">
             <h3 class="mb-3 text-2xl font-bold">料金は明快</h3>
-            <p class="leading-loose text-[#6B584F]">プランは1本だけ。追加料金も、ページ追加・大きな作業は11,000円（税込）、多言語は1言語3,300円（税込）と、全部決まっています。「結局いくらかかるの？」がありません。</p>
+            <p class="leading-loose text-[#6B584F]">プランは1本だけ。基本の料金は、追加料金も含めて全部表に出ています。ページ追加・大きな作業は11,000円（税込）、多言語は1言語3,300円（税込）。「結局いくらかかるの？」がありません。</p>
           </div>
           <img src="/assets/pejimaru/reason-price.png" alt="大きな料金タグを持つ「まる」" class="mx-auto w-52 rotate-[2deg] lg:w-64" width="1600" height="1600">
         </article>
@@ -390,7 +398,7 @@
           <img src="/assets/pejimaru/reason-key.png" alt="店主に金の鍵を渡す「まる」" class="mx-auto w-72 rotate-[-1deg] lg:w-96" width="1920" height="1280">
           <div class="max-w-xl">
             <h3 class="mb-3 text-2xl font-bold">ドメインは、あなたの名義</h3>
-            <p class="leading-loose text-[#6B584F]">ドメインはお客様の資産です。名義はお客様のまま、管理だけを代行します。解約しても「取り戻せない」は、ぺじまるにはありません。ただし契約終了後は、更新の手続きはお客様ご自身でお願いすることになります。</p>
+            <p class="leading-loose text-[#6B584F]">ドメインの名義は、お客様ご自身。こちらは取得と管理の代行だけを行います。解約しても「取り戻せない」は、ぺじまるにはありません。ただし契約終了後は、更新の手続きはお客様ご自身でお願いすることになります。</p>
           </div>
         </article>
       </div>
@@ -406,12 +414,12 @@
         <div>
           <p class="mb-2"><span class="board-tag">おすすめ</span></p>
           <h3 class="text-xl font-bold">年払い</h3>
-          <p class="mt-2 font-maru text-4xl font-black text-coraldeep">月額換算 ¥5,500</p>
-          <p class="mt-3 text-sm leading-relaxed text-[#6B584F]">66,000円／年。月払いより2ヶ月分お得です。</p>
+          <p class="mt-2 font-maru text-4xl font-black text-coraldeep">月額換算 ¥5,500<span class="text-xl">（税込）</span></p>
+          <p class="mt-3 text-sm leading-relaxed text-[#6B584F]">66,000円（税込）／年。月払いより2ヶ月分お得です。</p>
         </div>
         <div>
           <h3 class="text-xl font-bold lg:mt-9">月払い</h3>
-          <p class="mt-2 font-maru text-4xl font-black text-coraldeep">¥6,600／月</p>
+          <p class="mt-2 font-maru text-4xl font-black text-coraldeep">¥6,600<span class="text-xl">（税込）</span>／月</p>
           <p class="mt-3 text-sm leading-relaxed text-[#6B584F]">最低契約期間は6ヶ月です。</p>
         </div>
       </div>
@@ -421,8 +429,8 @@
       <div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
         <div>
           <h3 class="mb-3 text-lg font-bold">初期費用</h3>
-          <div class="menu-row"><span>初期構築費用</span><span class="dots" aria-hidden="true"></span><span class="menu-price">15,000円（税抜）</span></div>
-          <div class="menu-row"><span>ドメイン取得・初期設定の代行<br><span class="text-xs text-[#A08B80]">独自ドメインをお持ちでない方のみ</span></span><span class="dots" aria-hidden="true"></span><span class="menu-price">5,000円（税抜）</span></div>
+          <div class="menu-row"><span>初期構築費用</span><span class="dots" aria-hidden="true"></span><span class="menu-price">16,500円（税込・税抜15,000円）</span></div>
+          <div class="menu-row"><span>ドメイン取得・初期設定の代行<br><span class="text-xs font-medium text-[#7A675C]">独自ドメインをお持ちでない方のみ</span></span><span class="dots" aria-hidden="true"></span><span class="menu-price">5,500円（税込・税抜5,000円）</span></div>
         </div>
         <div>
           <h3 class="mb-3 text-lg font-bold">追加料金（必要なときだけ）</h3>
@@ -433,7 +441,8 @@
         </div>
       </div>
     </div>
-    <p class="mt-6 text-sm text-[#A08B80]" data-reveal>お支払いはクレジットカード（Stripeのサブスクリプション）です。年払いの返金ルールなど、詳しい条件はご契約時に利用規約でご案内します。</p>
+    <p class="price-note mt-6 text-sm font-medium leading-loose text-[#7A675C]" data-reveal>「差し替え」は、文章の修正・写真の差し替え・営業時間やメニュー料金の変更など、ページの構成を変えない直しです。回数の制限はありません。<br>「大きな作業」は、ページの追加・削除やレイアウト変更など、サイトの構成を変える作業です。月2回まで無料で、超えた分は作業の種類ごとに1件11,000円（税込）です（例：レイアウト変更とページ削除を同時に頼むと、2種類分になります）。10ページの範囲内でのページ追加も「大きな作業」に数え、11ページ目からは1ページ11,000円（税込）です。</p>
+    <p class="price-note mt-4 text-sm font-medium text-[#7A675C]" data-reveal>お支払いはクレジットカード（Stripeのサブスクリプション）です。年払いの返金ルールなど、詳しい条件は<a href="/pejimaru/terms/">利用規約</a>と<a href="/pejimaru/tokushoho/">特定商取引法に基づく表記</a>でご案内します。</p>
   </section>
 
   <div class="bleed" style="background:#FFF9F1" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,58 C180,104 380,20 640,42 C900,64 1080,16 1440,54 L1440,120 L0,120 Z" fill="#FFF3E7"/></svg></div>
@@ -448,13 +457,13 @@
         <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">お問い合わせフォーム・地図・SNS連携</span></li>
         <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">ブログ（お知らせの更新）</span></li>
         <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">文言・写真の差し替え（無制限）</span></li>
-        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">ページの増減・レイアウト変更など（月2回まで無料）</span></li>
+        <li class="flex items-start"><span class="pj-check" aria-hidden="true">✓</span><span class="leading-loose">ページの増減・レイアウト変更などの大きな作業（月2回まで無料）</span></li>
       </ul>
-      <p class="mt-7 text-sm text-[#A08B80]" data-reveal>※素材（写真・原稿）のご用意は、お客様にお願いしています。</p>
+      <p class="mt-7 text-sm font-medium text-[#7A675C]" data-reveal>※素材（写真・原稿）のご用意は、お客様にお願いしています。</p>
 
       <div class="mt-12 max-w-2xl rounded-3xl border-[2.5px] border-dashed border-[#E8B49E] p-7" data-reveal>
         <h3 class="mb-3 font-bold">対象外のもの</h3>
-        <p class="text-sm leading-loose text-[#8A766A]">ネットショップ・決済機能／予約システム／会員機能／独自システムとの連携／大規模なサイト<br>※内容によっては、別途お見積もりでご相談できる場合があります。</p>
+        <p class="text-sm font-medium leading-loose text-[#6B584F]">ネットショップ・決済機能／予約システム／会員機能／独自システムとの連携／大規模なサイト<br>※内容によっては、別途お見積もりでご相談できる場合があります。</p>
       </div>
     </div>
   </section>
@@ -464,28 +473,28 @@
     <p class="section-label mb-3" data-reveal>Flow</p>
     <h2 id="flow-heading" class="section-title tilt-l mb-10" data-reveal>申込から公開まで</h2>
     <img src="/assets/pejimaru/flow.png" alt="小道を歩く「まる」と、その先にある小さなお店" class="mb-14 w-full" width="2240" height="1120" data-reveal>
-    <ol class="space-y-10">
+    <ol class="mx-auto max-w-3xl space-y-10">
       <li class="flex max-w-xl items-start gap-5" data-reveal>
         <span class="step-num">1</span>
         <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 1</p><h3 class="mt-1 font-bold">お問い合わせ</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">まずはフォームから、お気軽にどうぞ。</p></div>
       </li>
-      <li class="flex max-w-xl items-start gap-5 md:ml-20" data-reveal>
+      <li class="flex max-w-xl items-start gap-5 md:ml-12" data-reveal>
         <span class="step-num">2</span>
         <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 2</p><h3 class="mt-1 font-bold">ヒアリング</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">サイトの目的・必要なページ・素材を確認します。</p></div>
       </li>
-      <li class="flex max-w-xl items-start gap-5 md:ml-40" data-reveal>
+      <li class="flex max-w-xl items-start gap-5 md:ml-24" data-reveal>
         <span class="step-num">3</span>
         <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 3</p><h3 class="mt-1 font-bold">ご契約・初期費用のお支払い</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">料金と条件に納得いただいてから、スタートします。</p></div>
       </li>
-      <li class="flex max-w-xl items-start gap-5 md:ml-56" data-reveal>
+      <li class="flex max-w-xl items-start gap-5 md:ml-36" data-reveal>
         <span class="step-num">4</span>
         <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 4</p><h3 class="mt-1 font-bold">素材のご用意</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">写真・原稿をご用意ください。ドメインの取得代行が必要な場合は、当方で手続きします。</p></div>
       </li>
-      <li class="flex max-w-xl items-start gap-5 md:ml-40" data-reveal>
+      <li class="flex max-w-xl items-start gap-5 md:ml-24" data-reveal>
         <span class="step-num">5</span>
         <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 5</p><h3 class="mt-1 font-bold">構築</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">素材が揃ってから、1週間が制作期間の目安です。</p></div>
       </li>
-      <li class="flex max-w-xl items-start gap-5 md:ml-20" data-reveal>
+      <li class="flex max-w-xl items-start gap-5 md:ml-12" data-reveal>
         <span class="step-num">6</span>
         <div><p class="font-latin text-xs font-medium uppercase tracking-widest text-coraldeep">Step 6</p><h3 class="mt-1 font-bold">ご確認</h3><p class="mt-1 text-sm leading-relaxed text-[#6B584F]">仕上がりをご確認いただきます。</p></div>
       </li>
@@ -525,6 +534,7 @@
         <span>AlphaScript-kyoto</span>
       </a>
     </div>
+    <p class="site-footer__legal"><a href="/pejimaru/terms/">利用規約</a>　｜　<a href="/pejimaru/tokushoho/">特定商取引法に基づく表記</a></p>
     <p class="site-footer__copy">&copy; Alpha Script</p>
   </div>
 </footer>
