@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movable Typeに「緊急」の弱点。会社のホームページが狙われる前に確認すること | Alpha Script</title>
+  <meta name="description" content="2026年12月1日、ホームページ作成ソフト「Movable Type」のインストール画面に、ログインなしでサーバーを操作されるおそれのある弱点が公表されました。開発元はすでに攻撃を観測しています。対象の版、修正版、すぐ更新できない場合の回避策を整理しました。">
+  <link rel="canonical" href="https://alphascript.jp/blog/movable-type-mt-wizard/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alpha Script">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Movable Typeに「緊急」の弱点。会社のホームページが狙われる前に確認すること | Alpha Script">
+  <meta property="og:description" content="2026年12月1日、ホームページ作成ソフト「Movable Type」のインストール画面に、ログインなしでサーバーを操作されるおそれのある弱点が公表されました。開発元はすでに攻撃を観測しています。対象の版、修正版、すぐ更新できない場合の回避策を整理しました。">
+  <meta property="og:url" content="https://alphascript.jp/blog/movable-type-mt-wizard/">
+  <meta property="og:image" content="https://alphascript.jp/assets/og-image.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="537">
+  <meta property="og:image:alt" content="Alpha Script - あなた専属のWeb運用エンジニア">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Movable Typeに「緊急」の弱点。会社のホームページが狙われる前に確認すること | Alpha Script">
+  <meta name="twitter:description" content="2026年12月1日、ホームページ作成ソフト「Movable Type」のインストール画面に、ログインなしでサーバーを操作されるおそれのある弱点が公表されました。開発元はすでに攻撃を観測しています。対象の版、修正版、すぐ更新できない場合の回避策を整理しました。">
+  <meta name="twitter:image" content="https://alphascript.jp/assets/og-image.png">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { base:'#111827', accent:'#3B82F6', card:'#1F2937' }, fontFamily:{ sans:['Noto Sans JP','sans-serif'] } } } }
+  </script>
+  <link rel="stylesheet" href="/css/polish.css">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Movable Typeに「緊急」の弱点。会社のホームページが狙われる前に確認すること",
+  "description": "2026年12月1日、ホームページ作成ソフト「Movable Type」のインストール画面に、ログインなしでサーバーを操作されるおそれのある弱点が公表されました。開発元はすでに攻撃を観測しています。対象の版、修正版、すぐ更新できない場合の回避策を整理しました。",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Organization",
+    "name": "Alpha Script"
+  },
+  "mainEntityOfPage": "https://alphascript.jp/blog/movable-type-mt-wizard/",
+  "image": "https://alphascript.jp/assets/og-image.png"
+}
+  </script>
+</head>
+<body class="bg-base text-slate-100 font-sans">
+<header class="site-header sticky top-0 z-50 border-b border-slate-800 bg-base/90 backdrop-blur">
+  <div class="site-container flex items-center justify-between py-2 lg:py-3">
+    <a href="/" class="site-header-brand"><img src="/assets/logo.png" alt="Alpha Script" class="site-header-logo"></a>
+    <button id="menu-btn" class="md:hidden rounded border border-slate-700 px-3 py-2 text-sm">MENU</button>
+    <nav id="menu" class="hidden md:block">
+      <ul class="flex items-center gap-6 text-sm font-medium">
+        <li><a href="/" class="text-slate-300 hover:text-accent">Home</a></li>
+        <li><a href="/about/" class="text-slate-300 hover:text-accent">About</a></li>
+        <li><a href="/services/" class="text-slate-300 hover:text-accent">Services</a></li>
+        <li><a href="/works/" class="text-slate-300 hover:text-accent">Works</a></li>
+        <li><a href="/blog/" class="text-accent">Blog</a></li>
+        <li><a href="/contact/" class="rounded bg-accent px-4 py-2 text-white hover:bg-blue-500">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <nav id="mobile-menu" class="hidden border-t border-slate-800 px-6 py-4 md:hidden">
+    <ul class="space-y-3 text-sm">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/works/">Works</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="site-container page-main">
+  <article class="blog-article page-section">
+    <p class="section-label mb-3">Blog</p>
+    <p class="blog-article__date mb-3">2026年12月7日</p>
+    <h1 class="section-title mb-5">Movable Typeに「緊急」の弱点。会社のホームページが狙われる前に確認すること</h1>
+    <div class="blog-card__tags mb-8"><span class="blog-tag">セキュリティ</span><span class="blog-tag">Web運用</span><span class="blog-tag">CMS</span></div>
+    <div class="blog-prose">
+<p>2026年12月1日、ホームページを作るソフト「Movable Type」に、とても重大な弱点があると公表されました。開発元のシックス・アパートは、修正版の提供を始めると同時に、この弱点を狙った攻撃をすでに観測している、と案内しています。</p>
+<p>Movable Typeは、日本の企業や自治体、出版社などのホームページで広く使われているソフトです。自社のホームページがMovable Typeで作られているか分からない方も、まずは「使っているかどうか」から確かめてください。使っていないなら、今回の話は関係ありません。使っているなら、今週中に対応が必要です。</p>
+<p>先週の記事では、政府の注意喚起をもとに「基本的な対策の不備」が漏えいの原因になっていることを整理しました。今回は少し性質がちがいます。新しい攻撃技術の話ではなく、設置のときに使う仕組みそのものに欠陥があった、という話です。</p>
+<h2>先に結論だけ</h2>
+<ul>
+<li>弱点があるのは、Movable Typeの<strong>インストールウィザード「mt-wizard.cgi」</strong>です。ログインしていない人でも、細工した通信を送ることで、サーバー上で任意の命令を実行されるおそれがあります。</li>
+<li>深刻さの点数（CVSS v3.0）は <strong>9.8</strong>（10点満点）で、IPAの区分では「緊急」です。開発元は、この弱点を狙った<strong>攻撃をすでに観測している</strong>としています。</li>
+<li>対象は、Movable Type <strong>3.3以降のすべての版</strong>です。サポートが終わった古い版も含みます。修正版は <strong>9.3.2／9.0.12／8.8.8</strong>（Premiumは <strong>9.3.2／9.0.12／2.20</strong>）です。</li>
+<li><strong>クラウド版は、12月1日のメンテナンスで修正済み</strong>で、利用者の作業は要りません。</li>
+<li>すぐ修正版へ更新できない場合は、<strong>mt-wizard.cgi を削除する</strong>のが公式の回避策です。このファイルは、最初の設置のときにだけ使うもので、運用には必要ありません。</li>
+<li>削除する前に、サーバーのアクセスログで <strong>mt-wizard.cgi への不審な通信がなかったか</strong>も確かめてください。痕跡があれば、サーバー会社や保守の委託先へすぐに共有します。</li>
+</ul>
+<h2>Movable Typeって、そもそも何？</h2>
+<p>ホームページを開くと、サーバーがページを組み立てて、ブラウザに返します。その組み立て役として、世界中のサイトで使われているのが、WordPressやMovable Typeのような「CMS（コンテンツ管理システム）」です。</p>
+<p>たとえるなら、お店の<strong>厨房</strong>です。お客さんが「このページを見せて」と注文すると、厨房（CMS）が料理（ページ）を作って出します。記事や写真は、その厨房で使う<strong>食材とレシピ</strong>にあたります。</p>
+<p>今回問題になった「mt-wizard.cgi」は、厨房を作るときにだけ使う<strong>工事用の仮の通用口</strong>のようなものです。お店を開く前に、厨房の設備（データベースやメールの設定）を整えるための入り口で、開店後はもう使いません。ところが、この通用口の鍵が壊れていて、ログインしていない外の人でも厨房に入り、勝手に調理器具を動かせてしまいました。設置が終わったあともファイルが残っているため、狙われる状態が続いていた、というのが今回の話です。</p>
+<p><img alt="図解：お店（ホームページ）の厨房（CMS＝Movable Type）にある工事用の通用口 mt-wizard.cgi の鍵が壊れていて、ログインしていない外の人がサーバーへ命令を送れてしまう仕組み" src="/assets/blog/movable-type-mt-wizard/fig1.svg"></p>
+<h2>何が危ないのか</h2>
+<p>この弱点は、ログインしていない人でも、インターネット越しにサーバーへ不正な命令を送り込めてしまう種類のものです。専門用語では「認証不要のOSコマンドインジェクション」と呼びます。攻撃のやり方そのものは書きません。起きうる被害のイメージだけ置いておきます。</p>
+<ul>
+<li>ページが知らない内容に書き換えられる</li>
+<li>顧客情報やパスワードが持ち出される</li>
+<li>自分のサイトが、ほかへの攻撃の踏み台にされる</li>
+</ul>
+<p>深刻さの点数（CVSS v3.0）は <strong>9.8</strong> です（CVSS v4.0では9.3）。10点満点で、9.0以上はいちばん上の「緊急」に入ります。開発元の案内が「すでに攻撃を観測している」とはっきり書いている点も、見逃せません。</p>
+<h2>対象の版と修正版</h2>
+<p>シックス・アパートが2026年12月1日に出した修正版は、次のとおりです。同じ系統のまま更新します。</p>
+<table>
+<thead>
+<tr>
+<th>いまの系統</th>
+<th>修正が入った版</th>
+<th>補足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Movable Type 9.3.x</td>
+<td>9.3.2</td>
+<td>Advancedを含む</td>
+</tr>
+<tr>
+<td>Movable Type 9.0.x</td>
+<td>9.0.12</td>
+<td>Advancedを含む</td>
+</tr>
+<tr>
+<td>Movable Type 8.8.x</td>
+<td>8.8.8</td>
+<td>Advancedを含む</td>
+</tr>
+<tr>
+<td>Movable Type Premium 9.3.x</td>
+<td>9.3.2</td>
+<td>Advanced Editionを含む</td>
+</tr>
+<tr>
+<td>Movable Type Premium 9.0.x</td>
+<td>9.0.12</td>
+<td>Advanced Editionを含む</td>
+</tr>
+<tr>
+<td>Movable Type Premium（8.8系ベース）</td>
+<td>2.20</td>
+<td>Advanced Editionを含む</td>
+</tr>
+<tr>
+<td>Movable Type Premium 2.0〜2.19（8.0系ベース）</td>
+<td>修正版なし（サポート終了）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>上の表にない古い版も、対象です。開発元によると、<strong>Movable Type 3.3以降のすべての版</strong>が影響を受けます。サポートが終わった版（3.3〜7.x、8.0.x、8.4.x、Premium 2.0〜2.19など）には、修正版は提供されません。</p>
+<p>なお、Movable Type 8.0.xはすでにサポートが終了しています。8.0系を使っている場合は、サポートのある版への移行を検討してください。</p>
+<h2>自分のサイトで確認すること</h2>
+<p>自社や委託先のサーバーでMovable Typeを使っている場合、次の順番で確かめてください。1〜3はホームページの担当者が、4以降はサーバーや保守の担当者・委託先が行うものです。</p>
+<p><img alt="図解：対応の流れ。1 使っているか確認する、4 アクセスログで不審な通信がなかったか確認する（ログは消さずに残す）、5 使っている系の修正版へ更新する（更新できないときは 6 mt-wizard.cgi を削除）" src="/assets/blog/movable-type-mt-wizard/fig2.svg"></p>
+<ol>
+<li><strong>Movable Typeを使っているか、確かめる。</strong> ホームページの制作会社や保守会社に「うちのサイトはMovable Typeですか」と聞くのが一番確実です。WordPressで作られているなら、今回の話は関係ありません。</li>
+<li><strong>使っている版を確かめる。</strong> Movable Typeの管理画面で、使っている版が確認できます。9.3.1以前、9.0.11以前、8.8.7以前なら、対象です。Premiumは2.19以前も対象です。</li>
+<li><strong>クラウド版なら、作業は要りません。</strong> Movable Typeクラウド版は、12月1日のメンテナンスで修正済みです。自動更新を切っていても、開発元が更新しています。詳しくは、開発元の12月1日の告知をご確認ください。</li>
+<li><strong>不審な通信がなかったか、ログで確かめる。</strong> サーバーのアクセスログで、mt-wizard.cgi への不審なリクエストがなかったかを確認します。開発元も、確認のしかたとしてアクセスログを見るよう案内しています。判断が難しい場合は、保守の委託先に調べてもらってください。ログは消さずに残しておきます。</li>
+<li><strong>修正版へ更新する。</strong> 上の表の修正版へ、開発元の更新手順に沿って更新します。更新の前には、データベースのバックアップ（記事などのデータのコピーを別の場所に残すこと）を必ず取ってください。開発元は、上書きではなく別のディレクトリにインストールする形を強く勧めています。</li>
+<li><strong>すぐ更新できない場合は、mt-wizard.cgi を削除する。</strong> 更新の準備に時間がかかる場合や、サポートが終わった版を使っている場合は、Movable Typeを設置したフォルダにある mt-wizard.cgi を削除してください。これが公式の回避策です。開発元は12月3日の追記で、実行権限を外すだけでなくファイル自体を削除することを勧めています（Windowsサーバーでは、ファイルの関連付けで動いてしまうことがあるためです）。更新のあとも、ファイルが残っていないか確認してください。</li>
+</ol>
+<h2>mt-wizard.cgiを消しても大丈夫？</h2>
+<p>はい、大丈夫です。mt-wizard.cgi は、Movable Typeを最初に設置するときにだけ使うファイルで、設置が終わったあとの運用には必要ありません。開発元も「削除はこの弱点への有効な回避策」としています。</p>
+<p>ただし、削除はあくまで「この弱点への」回避策です。サポートが終わった版を使い続けること自体は解消されません。次の弱点が出たときに、修正版が出ない状態が続きます。古い版を使っている場合は、削除でしのぎながら、サポートのある版への移行を、制作会社や保守会社と相談してください。</p>
+<h2>もし被害に遭ったかもと思ったら</h2>
+<p>「おかしい」と思ったときは、早めに相談することが大切です。IPAは、事業者向けに「不正アクセス特別相談窓口」を開設しています。</p>
+<ul>
+<li><strong>IPA 不正アクセス特別相談窓口</strong> — 電話 <strong>03-6759-5760</strong>（平日9時30分〜12時00分／13時00分〜17時30分）、メール <strong>incident-support@ipa.go.jp</strong>。対象は、不正アクセスの被害を受けている、またはその可能性がある全国の企業・組織です。初動対応の助言や、対応できる専門業者の紹介をしてくれます。</li>
+</ul>
+<p>被害に気づいたときの基本は、先週の記事でも書いたとおりです。<strong>消したり触ったりする前に、まず保存する。</strong> ログや画面の記録を残してから、サーバー会社や相談窓口へ共有してください。あとから調べるための材料が、消えてしまわないようにするためです。mt-wizard.cgi の削除も、ログの確認が済んでから行うと、調べる材料が残ります。</p>
+<h2>今回をきっかけに決めておきたいこと</h2>
+<p>緊急の確認が終わったあとに、残しておきたい判断が3つあります。</p>
+<ol>
+<li><strong>使っている仕組みと版の一覧を、誰が持つか決める。</strong> Movable TypeかWordPressか、どの版か、サーバーはどこか。誰が一覧を持ち、いつ見直すか。担当が決まっていない一覧は、すぐに古くなります。</li>
+<li><strong>設置のときに使った仮の仕組みが、残っていないか確かめる。</strong> 今回の mt-wizard.cgi のように、設置や工事のときにだけ使う入り口が、終わったあとも残っていないか。サイトを作ったときの作業が終わったら、仮の入り口は削除することを、制作会社との約束事にしておきます。</li>
+<li><strong>被害時の連絡先を1枚にまとめ、社内と委託先で共有する。</strong> IPAの窓口、サーバー会社、制作・保守の担当者。困ったときに探すのではなく、平時に決めておきます。</li>
+</ol>
+<p>Alpha Scriptでは、ホームページの中身の更新だけでなく、こうした「サイトを守る側の確認」も、運用の一部として一緒に見ています。自分のサイトがMovable Typeかどうか分からないときや、どこを見ればよいか迷うときは、契約中のサーバー名や、使っている仕組みが分かれば、公式情報と照らして整理できます。</p>
+<h2>参考にした一次情報</h2>
+<ul>
+<li><a href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html">シックス・アパート「［重要］ Movable Type 9.3.2 / 9.0.12 / 8.8.8、Movable Type Premium 9.3.2 / 9.0.12 / 2.20 の提供を開始（セキュリティアップデート）」（2026年12月1日）</a></li>
+<li><a href="https://www.jpcert.or.jp/m/at/2026/at260036.html">JPCERT/CC「Movable TypeにおけるOSコマンドインジェクションの脆弱性（CVE-2026-125615）に関する注意喚起」（JPCERT-AT-2026-0036、2026年12月1日）</a></li>
+<li><a href="https://jvn.jp/jp/JVN73624238/">Japan Vulnerability Notes「JVN#73624238: Movable TypeにおけるOSコマンドインジェクションの脆弱性」（2026年12月1日）</a></li>
+<li><a href="https://movabletype.org/documentation/appendices/release-notes/9.3.2.html">Movable Type 9.3.2 Release Notes（2026年12月1日）</a></li>
+</ul>
+    </div>
+    <div class="mt-12 border-t border-slate-800 pt-8">
+      <a href="/blog/" class="btn-cta btn-cta-secondary btn-cta-sm">← 記事一覧へ</a>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <p class="site-footer__brand">Alpha Script</p>
+    <div class="site-footer__links">
+      <a class="site-footer__x" href="https://x.com/kuromaru_web" target="_blank" rel="noopener noreferrer" aria-label="Alpha ScriptのX（旧Twitter）アカウント @kuromaru_web">
+        <svg class="site-footer__x-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.848L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+        </svg>
+        <span>@kuromaru_web</span>
+      </a>
+      <a class="site-footer__github" href="https://github.com/AlphaScript-kyoto" target="_blank" rel="noopener noreferrer" aria-label="Alpha ScriptのGitHub組織 AlphaScript-kyoto">
+        <svg class="site-footer__github-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.76-1.605-2.665-.305-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.48 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span>AlphaScript-kyoto</span>
+      </a>
+    </div>
+    <p class="site-footer__copy">&copy; Alpha Script</p>
+  </div>
+</footer>
+<script>
+  const b = document.getElementById('menu-btn');
+  const m = document.getElementById('mobile-menu');
+  if (b && m) b.addEventListener('click', () => m.classList.toggle('hidden'));
+</script>
+</body>
+</html>

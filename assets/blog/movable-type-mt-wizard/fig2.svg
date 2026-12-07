@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="'Noto Sans JP', sans-serif">
+  <defs>
+    <marker id="arrD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="620" rx="16" fill="#111827"/>
+  <text x="480" y="54" text-anchor="middle" font-size="29" font-weight="700" fill="#F1F5F9">対応の流れ</text>
+
+  <!-- step 1 -->
+  <rect x="80" y="92" width="500" height="118" rx="12" fill="#1F2937" stroke="#334155" stroke-width="2"/>
+  <circle cx="140" cy="151" r="24" fill="#3B82F6"/>
+  <text x="140" y="160" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="185" y="140" font-size="23" font-weight="700" fill="#F1F5F9">使っているか確認する</text>
+  <text x="185" y="172" font-size="18" fill="#CBD5E1">自社サイトが Movable Type かどうかを、</text>
+  <text x="185" y="198" font-size="18" fill="#CBD5E1">制作・保守会社に確認する</text>
+  <line x1="330" y1="212" x2="330" y2="240" stroke="#3B82F6" stroke-width="3" marker-end="url(#arrD)"/>
+
+  <!-- step 2 -->
+  <rect x="80" y="246" width="500" height="118" rx="12" fill="#1F2937" stroke="#334155" stroke-width="2"/>
+  <circle cx="140" cy="305" r="24" fill="#3B82F6"/>
+  <text x="140" y="314" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="185" y="294" font-size="23" font-weight="700" fill="#F1F5F9">不審な通信がなかったか確認する</text>
+  <text x="185" y="326" font-size="18" fill="#CBD5E1">アクセスログで、mt-wizard.cgi への</text>
+  <text x="185" y="352" font-size="18" fill="#CBD5E1">通信を確認する（ログは消さずに残す）</text>
+  <line x1="330" y1="366" x2="330" y2="394" stroke="#3B82F6" stroke-width="3" marker-end="url(#arrD)"/>
+
+  <!-- branch -->
+  <line x1="580" y1="459" x2="614" y2="459" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrO)"/>
+  <text x="770" y="384" text-anchor="middle" font-size="15" fill="#FBBF24">更新できないとき</text>
+  <rect x="620" y="400" width="300" height="140" rx="12" fill="#1F2937" stroke="#F59E0B" stroke-width="2" stroke-dasharray="7 4"/>
+  <circle cx="634" cy="414" r="18" fill="#F59E0B"/>
+  <text x="634" y="422" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">6</text>
+  <text x="770" y="446" text-anchor="middle" font-size="20" font-weight="700" fill="#FDE68A">mt-wizard.cgi を削除</text>
+  <text x="770" y="474" text-anchor="middle" font-size="15" fill="#CBD5E1">公式の回避策です</text>
+  <text x="770" y="498" text-anchor="middle" font-size="15" fill="#CBD5E1">権限を外すだけでなく、</text>
+  <text x="770" y="522" text-anchor="middle" font-size="15" fill="#CBD5E1">ファイルごと消す</text>
+
+  <!-- step 3 -->
+  <rect x="80" y="400" width="500" height="118" rx="12" fill="#1F2937" stroke="#334155" stroke-width="2"/>
+  <circle cx="140" cy="459" r="24" fill="#3B82F6"/>
+  <text x="140" y="468" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="185" y="448" font-size="23" font-weight="700" fill="#F1F5F9">修正版へ更新する</text>
+  <text x="185" y="480" font-size="18" fill="#CBD5E1">使っている系の修正版へ</text>
+  <text x="185" y="506" font-size="18" fill="#CBD5E1">9.3系→9.3.2、9.0系→9.0.12など</text>
+
+  <text x="480" y="572" text-anchor="middle" font-size="17" fill="#94A3B8">進め方が分からないときは、制作・保守会社に相談してください</text>
+</svg>
