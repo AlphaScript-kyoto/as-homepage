@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="'Noto Sans JP', sans-serif">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="620" rx="16" fill="#111827"/>
+  <text x="480" y="54" text-anchor="middle" font-size="29" font-weight="700" fill="#F1F5F9">対応の流れ</text>
+
+  <!-- left column header -->
+  <text x="240" y="100" text-anchor="middle" font-size="21" font-weight="700" fill="#93C5FD">休み前に</text>
+  <!-- step 1 -->
+  <rect x="40" y="118" width="400" height="118" rx="12" fill="#1F2937" stroke="#334155" stroke-width="2"/>
+  <circle cx="92" cy="177" r="24" fill="#3B82F6"/>
+  <text x="92" y="186" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="135" y="168" font-size="22" font-weight="700" fill="#F1F5F9">緊急連絡体制の確認</text>
+  <text x="135" y="198" font-size="17" fill="#CBD5E1">委託先を含めた連絡先を、紙に1枚</text>
+  <line x1="240" y1="238" x2="240" y2="266" stroke="#3B82F6" stroke-width="3" marker-end="url(#arrB)"/>
+  <!-- step 2 -->
+  <rect x="40" y="268" width="400" height="118" rx="12" fill="#1F2937" stroke="#334155" stroke-width="2"/>
+  <circle cx="92" cy="327" r="24" fill="#3B82F6"/>
+  <text x="92" y="336" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="135" y="318" font-size="22" font-weight="700" fill="#F1F5F9">使わないものは止める</text>
+  <text x="135" y="348" font-size="17" fill="#CBD5E1">使わない機器の電源OFF・公開面を絞る</text>
+  <line x1="240" y1="388" x2="240" y2="416" stroke="#3B82F6" stroke-width="3" marker-end="url(#arrB)"/>
+  <!-- step 3 -->
+  <rect x="40" y="418" width="400" height="118" rx="12" fill="#1F2937" stroke="#334155" stroke-width="2"/>
+  <circle cx="92" cy="477" r="24" fill="#3B82F6"/>
+  <text x="92" y="486" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="135" y="468" font-size="22" font-weight="700" fill="#F1F5F9">持ち出しルールの確認</text>
+  <text x="135" y="498" font-size="17" fill="#CBD5E1">持ち帰る機器を台帳に書く</text>
+
+  <!-- arrow between columns -->
+  <line x1="442" y1="327" x2="516" y2="327" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrO)"/>
+  <text x="480" y="300" text-anchor="middle" font-size="16" fill="#FBBF24">休み明け</text>
+
+  <!-- right column header -->
+  <text x="720" y="100" text-anchor="middle" font-size="21" font-weight="700" fill="#FBBF24">休み明けに（メールを開く前に）</text>
+  <!-- step 1 -->
+  <rect x="520" y="118" width="400" height="118" rx="12" fill="#1F2937" stroke="#F59E0B" stroke-width="2"/>
+  <circle cx="572" cy="177" r="24" fill="#F59E0B"/>
+  <text x="572" y="186" text-anchor="middle" font-size="26" font-weight="700" fill="#111827">1</text>
+  <text x="615" y="168" font-size="22" font-weight="700" fill="#F1F5F9">修正プログラムの適用</text>
+  <text x="615" y="198" font-size="17" fill="#CBD5E1">Windows Updateなどを確認する</text>
+  <line x1="720" y1="238" x2="720" y2="266" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrO)"/>
+  <!-- step 2 -->
+  <rect x="520" y="268" width="400" height="118" rx="12" fill="#1F2937" stroke="#F59E0B" stroke-width="2"/>
+  <circle cx="572" cy="327" r="24" fill="#F59E0B"/>
+  <text x="572" y="336" text-anchor="middle" font-size="26" font-weight="700" fill="#111827">2</text>
+  <text x="615" y="318" font-size="22" font-weight="700" fill="#F1F5F9">定義ファイルの更新</text>
+  <text x="615" y="348" font-size="17" fill="#CBD5E1">セキュリティソフトを最新の状態に</text>
+  <line x1="720" y1="388" x2="720" y2="416" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrO)"/>
+  <!-- step 3 -->
+  <rect x="520" y="418" width="400" height="118" rx="12" fill="#1F2937" stroke="#F59E0B" stroke-width="2"/>
+  <circle cx="572" cy="477" r="24" fill="#F59E0B"/>
+  <text x="572" y="486" text-anchor="middle" font-size="26" font-weight="700" fill="#111827">3</text>
+  <text x="615" y="468" font-size="22" font-weight="700" fill="#F1F5F9">ログの確認</text>
+  <text x="615" y="498" font-size="17" fill="#CBD5E1">不審なアクセスと、たまったメールに注意</text>
+
+  <!-- caption -->
+  <rect x="60" y="556" width="840" height="44" rx="10" fill="#1F2937" stroke="#334155" stroke-width="1.5"/>
+  <text x="480" y="585" text-anchor="middle" font-size="18" fill="#F1F5F9">休み明けの3つは、メールを開く前に済ませます</text>
+</svg>
