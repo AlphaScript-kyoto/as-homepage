@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>レンタルサーバーが止まったら、サイトはどう戻る？お名前.com・ConoHa WINGの再開で確認すること | Alpha Script</title>
+  <meta name="description" content="2026年12月、お名前.com レンタルサーバーへの不正アクセスを受けて、ConoHa WINGを含む全Webサーバーが停止し、12月17日から順次再開しました。戻るのは12月12日夜より前のバックアップです。再開後に確認することと、使っていない会社が備えることを整理しました。">
+  <link rel="canonical" href="https://alphascript.jp/blog/conoha-onamae-rental-server-recovery-2026/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alpha Script">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="レンタルサーバーが止まったら、サイトはどう戻る？お名前.com・ConoHa WINGの再開で確認すること | Alpha Script">
+  <meta property="og:description" content="2026年12月、お名前.com レンタルサーバーへの不正アクセスを受けて、ConoHa WINGを含む全Webサーバーが停止し、12月17日から順次再開しました。戻るのは12月12日夜より前のバックアップです。再開後に確認することと、使っていない会社が備えることを整理しました。">
+  <meta property="og:url" content="https://alphascript.jp/blog/conoha-onamae-rental-server-recovery-2026/">
+  <meta property="og:image" content="https://alphascript.jp/assets/og-image.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="537">
+  <meta property="og:image:alt" content="Alpha Script - あなた専属のWeb運用エンジニア">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="レンタルサーバーが止まったら、サイトはどう戻る？お名前.com・ConoHa WINGの再開で確認すること | Alpha Script">
+  <meta name="twitter:description" content="2026年12月、お名前.com レンタルサーバーへの不正アクセスを受けて、ConoHa WINGを含む全Webサーバーが停止し、12月17日から順次再開しました。戻るのは12月12日夜より前のバックアップです。再開後に確認することと、使っていない会社が備えることを整理しました。">
+  <meta name="twitter:image" content="https://alphascript.jp/assets/og-image.png">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { base:'#111827', accent:'#3B82F6', card:'#1F2937' }, fontFamily:{ sans:['Noto Sans JP','sans-serif'] } } } }
+  </script>
+  <link rel="stylesheet" href="/css/polish.css?v=20261221b">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "レンタルサーバーが止まったら、サイトはどう戻る？お名前.com・ConoHa WINGの再開で確認すること",
+  "description": "2026年12月、お名前.com レンタルサーバーへの不正アクセスを受けて、ConoHa WINGを含む全Webサーバーが停止し、12月17日から順次再開しました。戻るのは12月12日夜より前のバックアップです。再開後に確認することと、使っていない会社が備えることを整理しました。",
+  "datePublished": "2026-12-21",
+  "author": {
+    "@type": "Organization",
+    "name": "Alpha Script"
+  },
+  "mainEntityOfPage": "https://alphascript.jp/blog/conoha-onamae-rental-server-recovery-2026/",
+  "image": "https://alphascript.jp/assets/og-image.png"
+}
+  </script>
+</head>
+<body class="bg-base text-slate-100 font-sans">
+<header class="site-header sticky top-0 z-50 border-b border-slate-800 bg-base/90 backdrop-blur">
+  <div class="site-container flex items-center justify-between py-2 lg:py-3">
+    <a href="/" class="site-header-brand"><img src="/assets/logo.png" alt="Alpha Script" class="site-header-logo"></a>
+    <button id="menu-btn" class="md:hidden rounded border border-slate-700 px-3 py-2 text-sm">MENU</button>
+    <nav id="menu" class="hidden md:block">
+      <ul class="flex items-center gap-6 text-sm font-medium">
+        <li><a href="/" class="text-slate-300 hover:text-accent">Home</a></li>
+        <li><a href="/about/" class="text-slate-300 hover:text-accent">About</a></li>
+        <li><a href="/services/" class="text-slate-300 hover:text-accent">Services</a></li>
+        <li><a href="/works/" class="text-slate-300 hover:text-accent">Works</a></li>
+        <li><a href="/blog/" class="text-accent">Blog</a></li>
+        <li><a href="/contact/" class="rounded bg-accent px-4 py-2 text-white hover:bg-blue-500">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <nav id="mobile-menu" class="hidden border-t border-slate-800 px-6 py-4 md:hidden">
+    <ul class="space-y-3 text-sm">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/works/">Works</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="site-container page-main">
+  <article class="blog-article page-section">
+    <p class="section-label mb-3">Blog</p>
+    <p class="blog-article__date mb-3">2026年12月21日</p>
+    <h1 class="section-title mb-5">レンタルサーバーが止まったら、サイトはどう戻る？お名前.com・ConoHa WINGの再開で確認すること</h1>
+    <div class="blog-card__tags mb-8"><span class="blog-tag">セキュリティ</span><span class="blog-tag">Web運用</span><span class="blog-tag">レンタルサーバー</span></div>
+    <div class="blog-prose">
+<p>2026年12月12日（土）19時50分ごろ、お名前.com レンタルサーバーの一部のWebサーバーで、不正アクセスの可能性が検知されました。翌13日（日）13時20分ごろ、運営するGMOインターネットは不正アクセスを確認し、被害の拡大を防ぐため、お名前.com レンタルサーバーとConoHa WINGの両方の全Webサーバーを停止しました。</p>
+<p>その後、12月17日（木）8時ごろから、準備が整った利用者ごとに順次再開しています。12月20日（日）朝時点の公表では、再開の進捗率は95％で、全サーバーの再開完了の見込み時刻は示されていませんでした。最新の状況は、契約中のサービスの公式お知らせで確認してください。</p>
+<p>「自分の会社は別のサーバーだから関係ない」と思った方にも、今回の件は他人事ではありません。ホームページを預けている先が止まったとき、何が戻って、何が戻らないのか。その答えが、今回の公式発表には具体的に書かれています。</p>
+<h2>先に結論だけ</h2>
+<ul>
+<li>停止のきっかけは、お名前.com レンタルサーバーの一部への不正アクセスです。ConoHa WINGも、被害拡大の防止と影響範囲の特定のため、あわせて停止されました。</li>
+<li>メールの送受信は12月13日19時ごろに一部、14日19時ごろにすべて再開しています。メールサーバーへの不正アクセスの痕跡は確認されていない、と公表されています。</li>
+<li>一部の利用者のサーバーでは、中に保存されていたデータが閲覧されたおそれがあるとされています。侵入の経路と原因は、公表時点では調査中です。</li>
+<li>再開したサイトは、<strong>不正アクセスを検知した12月12日19時50分より前に取得した、最新のバックアップ</strong>を、新しく構築したサーバー環境に復元したものです。それより後に加えた変更は、戻っていない可能性があります。</li>
+<li>再開後は、<strong>FTP・データベース・WordPress管理画面のパスワード変更と、SSHアカウントの作り直し</strong>が案内されています。サイトが表示されたら終わり、ではありません。</li>
+</ul>
+<h2>何が起きたのか</h2>
+<p>ホームページを、お店の<strong>厨房</strong>にたとえます。お客さんが「このページを見せて」と注文すると、厨房（サーバー）が料理（ページ）を作って出します。レンタルサーバーは、その厨房を借りている状態です。</p>
+<p>今回起きたのは、借りている厨房の建物の一部に、知らない人が入った形跡が見つかった、という事態です。運営会社は、ほかの部屋への被害を防ぐため、建物全体をいったん閉めました。自分の部屋に入られたかどうかが分かる前に、まず全員を外に出す判断です。</p>
+<p>経緯を、公式発表の日時で並べます。</p>
+<table>
+<thead>
+<tr>
+<th>日時</th>
+<th>起きたこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12月12日（土）19時50分ごろ</td>
+<td>お名前.com レンタルサーバーの一部のWebサーバーで、不正アクセスの可能性を検知し、調査を開始</td>
+</tr>
+<tr>
+<td>12月13日（日）13時20分ごろ</td>
+<td>不正アクセスを確認し、お名前.com レンタルサーバーとConoHa WINGの両方を停止</td>
+</tr>
+<tr>
+<td>12月13日（日）19時ごろ</td>
+<td>メールの送受信を一部再開</td>
+</tr>
+<tr>
+<td>12月14日（月）19時ごろ</td>
+<td>すべてのメールの送受信を再開</td>
+</tr>
+<tr>
+<td>12月17日（木）8時ごろ</td>
+<td>Webサイトの表示などを、利用者ごとに順次再開</td>
+</tr>
+<tr>
+<td>12月20日（日）朝時点</td>
+<td>再開の進捗率は95％と公表。全サーバーの完了見込みは未提示</td>
+</tr>
+</tbody>
+</table>
+<p>再開は一斉ではありません。再開した利用者には、登録メールアドレスへ知らせが届く形です。自分のサイトがまだ表示されない場合は、まず公式お知らせと、その知らせメールを確認してください。復旧をうたう不審なメールやSMSに便乗されるおそれもあります。パスワードの入力を求められたら、メール内のリンクではなく、ふだん使っている公式サイトを自分で開いて照合してください。</p>
+<h2>「戻ったサイト」は、どの時点のものか</h2>
+<p>ここが今回いちばん大事な点です。再開にあたって運営会社は、不正アクセスの影響を受けた可能性のあるサーバー環境をそのまま使わず、新しく構築した環境にデータを復元しています。復元に使うのは、検知した12月12日19時50分より前に取得した最新のバックアップです。</p>
+<p>厨房のたとえに戻すと、建物を新しく建て直し、12日夜より前の仕込みの状態で再開した、ということです。その後に仕込んだものは、厨房には残っていません。</p>
+<p>具体的には、次のようなものが戻っていない可能性があります。</p>
+<ul>
+<li>12月12日夜以降に公開・修正したページや記事</li>
+<li>その間に受け付けた注文、予約、問い合わせの記録</li>
+<li>その間に変更した設定や、追加した画像・ファイル</li>
+</ul>
+<p>逆に言えば、12日夜より前の状態で表示されていれば、それは復元の仕様どおりです。「表示が古い＝まだ壊れている」とは限りません。まず、自分のサイトがどの時点の状態で戻っているかを確認し、足りない分を入れ直す作業が、再開後の仕事になります。</p>
+<h2>再開後にやること</h2>
+<p>公式の案内では、再開後に、使っている機能に応じた認証情報の変更が求められています。厨房の鍵を、念のため全部替える作業です。</p>
+<ol>
+<li><strong>FTPアカウントのパスワードを変更する。</strong> 制作会社に更新を任せている場合は、変更したことを制作会社にも伝えてください。古いパスワードのままでは、制作会社が更新作業をできなくなります。</li>
+<li><strong>データベースのパスワードを変更する。</strong> WordPressの場合、データベース側だけを変えるとサイトが表示されなくなります。サイト側の設定もあわせて直す必要があるため、慣れていない場合は制作・保守の担当者と一緒に進めてください。</li>
+<li><strong>WordPress管理画面のパスワードを変更する。</strong> 自分の分だけでなく、登録されている全ユーザーの分を確認します。覚えのない管理者ユーザーが増えていないかも、あわせて見てください。</li>
+<li><strong>SSHアカウントを作り直す。</strong> 普段使っていない場合も、登録済みの鍵が残っていないか確認します。</li>
+<li><strong>コントロールパネルに二段階認証を設定する。</strong> パスワードが漏れても、それだけでは入れない形にしておきます。</li>
+</ol>
+<p>あわせて、トップページや問い合わせフォームが知らない文言に変わっていないか、自分たちが出していないページが増えていないかも目で確認してください。見慣れない変化があれば、消したり触ったりする前に、サーバー会社か制作・保守の担当者へ共有してください。</p>
+<h2>使っていない会社が備えること</h2>
+<p>今回の2サービスを使っていない会社でも、備えは同じです。12月17日に内閣官房 国家サイバー統括室とIPAが出した年末年始の注意喚起でも、「自組織が利用している外部サービスの洗い出し」が、速やかに行うべき点検として挙げられています。</p>
+<p>決めておきたいのは、次の3つです。</p>
+<ol>
+<li><strong>バックアップを、サーバーの外にも持つ。</strong> サーバー会社が取るバックアップは、今回のように「検知より前の時点」で戻すためのものです。自分たちでも、サイトのデータの控えを手元や別の場所に持っておくと、戻った時点との差分を埋めやすくなります。控えがあることと、戻せることは別です。戻す手順を誰が知っているかも確認してください。</li>
+<li><strong>預けている先の一覧を持つ。</strong> ホームページ、メール、ドメイン、予約や問い合わせの仕組みが、それぞれどの会社の、どの契約で動いているかを1枚にまとめます。止まったときに「どこに連絡すればよいか」が分からない状態が、いちばん時間を失います。</li>
+<li><strong>サイトが止まっている間の知らせ方を決める。</strong> お知らせを出す場所がホームページしかないと、止まっている間はお客様に何も伝えられません。SNSやGoogleの店舗情報など、サーバーとは別の場所で知らせる手段を決めておきます。</li>
+</ol>
+<p>Alpha Scriptでは、ホームページの中身の更新だけでなく、こうした「預けている先で何が起きているか」の確認も、運用の一部として一緒に見ています。自分のサイトがどの会社のどの契約で動いているか分からないときは、契約書や請求の控えがあれば、そこから整理できます。</p>
+<h2>参考にした一次情報</h2>
+<ul>
+<li><a href="https://www.conoha.jp/wing/news/?ap=2015055106">ConoHa WING「不正アクセスとサービスの再開状況について」</a></li>
+<li><a href="https://www.conoha.jp/wing/news/?ap=2015055103">ConoHa WING「WINGサービス 不正アクセスのご報告とサービス再開のご案内」</a></li>
+<li><a href="https://www.cyber.go.jp/pdf/press/261217_nenmatsunenshi.pdf">内閣官房 国家サイバー統括室・IPA「2026年度 年末年始におけるセキュリティ対策について」（2026年12月17日）</a></li>
+</ul>
+    </div>
+    <div class="mt-12 border-t border-slate-800 pt-8">
+      <a href="/blog/" class="btn-cta btn-cta-secondary btn-cta-sm">← 記事一覧へ</a>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <p class="site-footer__brand">Alpha Script</p>
+    <div class="site-footer__links">
+      <a class="site-footer__x" href="https://x.com/kuromaru_web" target="_blank" rel="noopener noreferrer" aria-label="Alpha ScriptのX（旧Twitter）アカウント @kuromaru_web">
+        <svg class="site-footer__x-icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.848L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+        </svg>
+        <span>@kuromaru_web</span>
+      </a>
+      <a class="site-footer__github" href="https://github.com/AlphaScript-kyoto" target="_blank" rel="noopener noreferrer" aria-label="Alpha ScriptのGitHub組織 AlphaScript-kyoto">
+        <svg class="site-footer__github-icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.76-1.605-2.665-.305-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.48 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span>AlphaScript-kyoto</span>
+      </a>
+      <a class="site-footer__note" href="https://note.com/alphascript" target="_blank" rel="noopener noreferrer" aria-label="Alpha Scriptのnoteアカウント alphascript">
+        <svg class="site-footer__note-icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M5 20V4h3.4l7.2 9.8V4H19v16h-3.4L8.4 10.2V20H5z"/>
+        </svg>
+        <span>alphascript</span>
+      </a>
+      <a class="site-footer__youtube" href="https://www.youtube.com/@kuromaru-dayori" target="_blank" rel="noopener noreferrer" aria-label="YouTubeチャンネル くろまるのPC・AI・ガジェット便り @kuromaru-dayori">
+        <svg class="site-footer__youtube-icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" fill-rule="evenodd" d="M22 8.2a2.8 2.8 0 0 0-2-2C18.3 5.8 12 5.8 12 5.8s-6.3 0-8 .4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1.6 12 29 29 0 0 0 2 15.8a2.8 2.8 0 0 0 2 2c1.7.4 8 .4 8 .4s6.3 0 8-.4a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .4-3.8 29 29 0 0 0-.4-3.8ZM9.75 15.5v-7L15.5 12l-5.75 3.5Z"/>
+        </svg>
+        <span>@kuromaru-dayori</span>
+      </a>
+    </div>
+    <p class="site-footer__copy">&copy; Alpha Script</p>
+  </div>
+</footer>
+<script>
+  const b = document.getElementById('menu-btn');
+  const m = document.getElementById('mobile-menu');
+  if (b && m) b.addEventListener('click', () => m.classList.toggle('hidden'));
+</script>
+</body>
+</html>
