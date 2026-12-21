@@ -925,7 +925,9 @@ body {
 }
 
 .site-footer__x,
-.site-footer__github {
+.site-footer__github,
+.site-footer__note,
+.site-footer__youtube {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -937,12 +939,16 @@ body {
 }
 
 .site-footer__x:hover,
-.site-footer__github:hover {
+.site-footer__github:hover,
+.site-footer__note:hover,
+.site-footer__youtube:hover {
   color: #ffffff;
 }
 
 .site-footer__x-icon,
-.site-footer__github-icon {
+.site-footer__github-icon,
+.site-footer__note-icon,
+.site-footer__youtube-icon {
   width: 1.05rem;
   height: 1.05rem;
   flex-shrink: 0;
